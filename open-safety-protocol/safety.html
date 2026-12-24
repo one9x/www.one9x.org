@@ -28,7 +28,7 @@
 <main id="main">
 <section class="band project osp hero plain"><div>
   <div class="copy">
-    <p class="status">Open Safety Protocol</p>
+    <p class="status"><span class="tag">Draft</span> Open Safety Protocol</p>
     <h1>Built with the worst case in mind.</h1>
     <p class="lead">A system that sends strangers to people in danger can be misused. This page covers how the design limits that, and what it can’t do yet.</p>
   </div>
@@ -57,7 +57,7 @@
         <tr><th scope="row">False alerts as a joke or harassment</th><td>Limits on how often, a review after repeated false alarms, and permission needed to raise an alert for someone else</td></tr>
         <tr><th scope="row">An attacker forces you to cancel</th><td>A second PIN shows “cancelled” but raises the level</td></tr>
         <tr><th scope="row">An attacker takes the phone</th><td>Cancelling needs your PIN, and wrong PINs raise the level</td></tr>
-        <tr><th scope="row">A dishonest relay device</th><td>It should not be able to forge or change an alert. It could delay or drop one, so alerts try more than one route</td></tr>
+        <tr><th scope="row">A dishonest relay device</th><td>It should not be able to read your location, or forge or change an alert. It could delay or drop one, so alerts try more than one route</td></tr>
         <tr><th scope="row">A careless or hostile app</th><td>It gets only a rough status, must pass tests, and can be switched off</td></tr>
       </tbody>
     </table>
@@ -99,7 +99,7 @@
   <div>
     <p>We would rather say this openly than have someone find it later.</p>
     <dl>
-      <div><dt>Location on the way</dt><dd>An SMS shows your location to the phone company. The draft does not yet hide it from relay devices either.</dd></div>
+      <div><dt>Traces on the way</dt><dd>The location in an alert is encrypted. But whoever carries it can still tell that an alert was sent, and a relay might recognise the same phone again.</dd></div>
       <div><dt>Trust in the operator</dt><dd>In the pilot, one operator can see the full record. That needs strict rules, and outside checks on them.</dd></div>
       <div><dt>Signing</dt><dd>Alerts sent by SMS carry a check code. How every other message is signed is not decided.</dd></div>
       <div><dt>The PIN check</dt><dd>It has been redesigned once and needs an independent review.</dd></div>

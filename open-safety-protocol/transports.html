@@ -28,7 +28,7 @@
 <main id="main">
 <section class="band project osp hero plain"><div>
   <div class="copy">
-    <p class="status">Open Safety Protocol</p>
+    <p class="status"><span class="tag">Draft</span> Open Safety Protocol</p>
     <h1>When one way out fails, try the next.</h1>
     <p class="lead">Existing safety apps often fail because they need a good internet connection. OSP is designed to use whatever route is left.</p>
   </div>
@@ -82,7 +82,7 @@
         <tr><th scope="row">Device</th><td>8</td><td>A code for the phone. It is not your name or number</td></tr>
         <tr><th scope="row">Incident</th><td>8</td><td>Which incident this belongs to</td></tr>
         <tr><th scope="row">Number</th><td>2</td><td>The message’s place in the sequence</td></tr>
-        <tr><th scope="row">Details</th><td>14</td><td>Level, how it was raised, location, battery and time</td></tr>
+        <tr><th scope="row">Details</th><td>14</td><td>Level, how it was raised, location, battery and time. Encrypted, so only the network can read it</td></tr>
         <tr><th scope="row">Check code</th><td>8</td><td>Shows that the message is genuine and unchanged</td></tr>
       </tbody>
     </table>
@@ -110,7 +110,7 @@
     <p>A relay is a small device fixed in place, such as on a shop wall, at a bus stop or on a campus pole. It hears a nearby phone and passes the alert on through its own connection.</p>
     <p>Phones could pass alerts to each other too, but that only works when many people nearby have the app. Fixed relays don’t have that problem, so they can help from the first day.</p>
     <ul>
-      <li><strong>They pass on, not change.</strong> The alert keeps its own check code. A relay adds a note that it carried the alert, and nothing else.</li>
+      <li><strong>They pass on, but can’t read or change.</strong> The details stay encrypted, and the alert keeps its own check code. A relay adds a note that it carried the alert, and nothing else.</li>
       <li><strong>They can stand in for GPS.</strong> A relay’s position is known in advance. If your phone has no location, the relay’s area is used, and volunteers are told where it came from.</li>
       <li><strong>They can work in a chain.</strong> In a remote valley, one relay with a satellite link could cover everyone in range.</li>
       <li><strong>They are watched.</strong> A relay that silently stops working is worse than none, so each one reports regularly and gaps are flagged.</li>
@@ -126,8 +126,9 @@
 <section class="band sec"><div>
   <h2>Who can read it on the way</h2>
   <div>
-    <p>SMS is not private. An alert carries no name, but the phone company can see the number it came from and the location inside it. In an emergency we think that trade is worth making, but people should know about it.</p>
-    <p>Relays are different, because shops or other groups may own them. The current draft does not hide the location from them. That is <a href="safety.html">an open problem</a> we need to solve.</p>
+    <p>The details of an alert are encrypted, so only the OSP network can read your location. A phone company or relay device that carries the alert can’t.</p>
+    <p>Some things stay visible. The phone company knows which number sent the SMS, when, and roughly from where, as with any SMS. A relay knows that a phone nearby sent something. Both can see whether it is an alert or a cancel, and a code for the phone that is not your name.</p>
+    <p>This encryption is in the draft but has not been independently reviewed. See <a href="safety.html">what is not solved yet</a>.</p>
   </div>
 </div></section>
 <section class="band sec"><div>

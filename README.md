@@ -6,7 +6,7 @@ Source of [one9x.org](https://one9x.org). Plain HTML and CSS, no build step; a p
 
 - **Vartalap**: a messenger for the people closest to you. [Website](https://vartalap.one9x.org), [app](https://github.com/ramank775/vartalap), [server](https://github.com/ramank775/chat-server)
 - **Open Safety Protocol (OSP)**: a draft open protocol for personal safety alerts. [Overview](https://one9x.org/open-safety-protocol/)
-- **Cross-Institution Information Sharing**: a proposal for institutions to share record updates. [Overview](https://one9x.org/information-sharing/)
+- **Cross-Institution Information Sharing**: a draft proposal for institutions to share record updates. [Overview](https://one9x.org/information-sharing/)
 
 ## Contact
 
