@@ -73,17 +73,19 @@
   </div>
 </div></section>
 <section class="band sec"><div>
-  <h2>What is written</h2>
+  <h2>The documents</h2>
   <div>
     <table>
       <thead><tr><th scope="col">Document</th><th scope="col">What it covers</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Core protocol</th><td>Events, levels, cancelling, volunteers, evidence and what apps may see</td></tr>
-        <tr><th scope="row">SMS</th><td>The one-message format and how it is checked</td></tr>
-        <tr><th scope="row">Relay devices</th><td>Fixed relays, panic buttons and how far they are trusted</td></tr>
-        <tr><th scope="row">Satellite</th><td>Direct-to-phone satellite, its limits and costs</td></tr>
-        <tr><th scope="row">Message schema</th><td>The exact format of every message, for programmers</td></tr>
-        <tr><th scope="row">Volunteers</th><td>Planned, not written</td></tr>
+        <tr><th scope="row"><a href="https://github.com/one9x/open-safety-protocol/blob/main/RFC-0001-core-protocol.md">Core protocol</a></th><td>Events, levels, cancelling, volunteers, evidence and what apps may see</td></tr>
+        <tr><th scope="row"><a href="https://github.com/one9x/open-safety-protocol/blob/main/RFC-0002-sms-transport.md">SMS</a></th><td>The one-message format and how it is checked</td></tr>
+        <tr><th scope="row"><a href="https://github.com/one9x/open-safety-protocol/blob/main/RFC-0004-relay-edge-devices.md">Relay devices</a></th><td>Fixed relays, panic buttons and how far they are trusted</td></tr>
+        <tr><th scope="row"><a href="https://github.com/one9x/open-safety-protocol/blob/main/RFC-0005-satellite-ntn.md">Satellite</a></th><td>Direct-to-phone satellite, its limits and costs</td></tr>
+        <tr><th scope="row"><a href="https://github.com/one9x/open-safety-protocol/blob/main/proto/osp/v0/osp.proto">Message schema</a></th><td>The exact format of every message, for programmers</td></tr>
+        <tr><th scope="row">Volunteers</th><td>Not written yet: how they are verified, set their availability and build trust</td></tr>
+        <tr><th scope="row">Internet connection</th><td>Not written yet: how apps connect to the network and sign in</td></tr>
+        <tr><th scope="row">Independent servers</th><td>Not written yet: how servers alert and trust each other</td></tr>
       </tbody>
     </table>
     <p>The drafts written so far are <a href="https://github.com/one9x/open-safety-protocol">public on GitHub</a>. The text uses the CC BY 4.0 licence and the schema Apache-2.0, so anyone can build on them.</p>
@@ -93,7 +95,7 @@
   <h2>The order of work</h2>
   <div>
     <ol>
-      <li><strong>Finish the draft.</strong> Fix the known problems, write the volunteer rules and get an outside security review.</li>
+      <li><strong>Finish the draft.</strong> Write the volunteer rules and the internet connection, and get an outside security review.</li>
       <li><strong>Prove it in one place.</strong> One campus or neighbourhood, with one operator. Manual alerts, the check-in timer, the four levels, SMS, trusted contacts and volunteers.</li>
       <li><strong>Make it dependable.</strong> Evidence storage, automatic detection with a countdown, and phone calls when messages go unanswered.</li>
       <li><strong>Extend its reach.</strong> Phone-to-phone relays, wearables, satellite, links to emergency services, and more than one server.</li>
