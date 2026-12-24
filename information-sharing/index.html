@@ -87,7 +87,7 @@
   <h2>Principles</h2>
   <div>
     <dl>
-      <div><dt>Records stay where they are</dt><dd>There is no central store of everyone’s records. A central switch only directs requests.</dd></div>
+      <div><dt>Records stay where they are</dt><dd>There is no central store of everyone’s records. A central switch gives permission and logs each access, but the records go straight from their owner.</dd></div>
       <div><dt>A different ID everywhere</dt><dd>No shared public number links your records, so leaked data is harder to combine.</dd></div>
       <div><dt>Access has limits</dt><dd>A bank could never fetch medical records.</dd></div>
       <div><dt>Permission or legal authority</dt><dd>Every access needs one of them, and is always logged. If a court orders a delay, you see the access when the delay ends.</dd></div>
@@ -121,8 +121,7 @@
     <p><strong>Covered so far:</strong> the technical design, access rules, existing records, and nine life events tested on paper.</p>
     <p><strong>Still open:</strong></p>
     <ul>
-      <li>Whether data moves directly between institutions or passes through the switch, encrypted</li>
-      <li>What the switch itself keeps, such as permissions and access logs, and for how long</li>
+      <li>Whether the switch should keep the full access log, as it does in the current design. This is <a href="architecture.html#discussion">open for discussion</a></li>
       <li>Which authority owns each fact, and what each type of institution can request</li>
       <li>Legal review, including data protection and Aadhaar rules in India</li>
       <li>The event format and technical interfaces</li>

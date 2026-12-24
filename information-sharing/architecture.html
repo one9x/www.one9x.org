@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Architecture | Information sharing | One9x Org</title>
-<meta name="description" content="How the information sharing proposal is built: owners that publish changes, a central switch that directs requests, and institutions that keep their own systems.">
+<meta name="description" content="How the information sharing proposal is built: owners that publish changes, a central switch that gives permission, and institutions that keep their own systems.">
 <link rel="canonical" href="https://one9x.org/information-sharing/architecture.html">
 <meta property="og:title" content="Architecture | Information sharing | One9x Org">
-<meta property="og:description" content="How the information sharing proposal is built: owners that publish changes, a central switch that directs requests, and institutions that keep their own systems.">
+<meta property="og:description" content="How the information sharing proposal is built: owners that publish changes, a central switch that gives permission, and institutions that keep their own systems.">
 <meta property="og:url" content="https://one9x.org/information-sharing/architecture.html">
 <meta name="theme-color" content="#161616">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -49,12 +49,13 @@
   <h2>The parts</h2>
   <div>
     <div class="flow">
-      <div><h3>Owners</h3><ul><li>Identity authority: name</li><li>Civil registrars: birth, marriage, death</li><li>Domicile authority: permanent address</li><li>Courts: orders</li></ul></div>
-      <div class="core"><h3>Central switch</h3><ul><li>Checks who may ask for what</li><li>Translates IDs between institutions</li><li>Directs each request</li></ul></div>
-      <div><h3>Institutions</h3><ul><li>Banks</li><li>Insurers</li><li>Universities</li><li>Tax, transport, pensions</li></ul></div>
-      <div><h3>You</h3><ul><li>Approve or refuse</li><li>Choose what to share</li><li>See who accessed what</li></ul></div>
+      <div><h3>An institution asks</h3><ul><li>A bank, insurer, university or department</li><li>It names the record it needs</li></ul></div>
+      <div class="core"><h3>The switch checks</h3><ul><li>Is this institution allowed to have it?</li><li>Translates the ID</li><li>Issues a short-lived pass</li></ul></div>
+      <div><h3>The owner answers</h3><ul><li>Such as a birth registrar or identity authority</li><li>Checks the pass</li><li>Sends the record straight to the institution</li></ul></div>
+      <div><h3>You stay in charge</h3><ul><li>Approve or refuse</li><li>Choose what to share</li><li>See who accessed what</li></ul></div>
     </div>
     <p>It works a little like UPI, the Indian payment system. One switch connects many banks, while the money stays in the banks. Here, one switch connects many institutions, while the records stay where they are.</p>
+    <p>The switch gives permission and logs the access. The record itself goes straight from its owner to the institution that asked, so the switch never handles it.</p>
   </div>
 </div></section>
 <section class="band sec"><div>
@@ -62,10 +63,10 @@
   <div>
     <dl>
       <div><dt>Owners</dt><dd>Each fact has exactly one owner. A birth registrar owns birth details, and the identity authority owns your name. Only the owner can publish a change, and it checks the change first, as it does today.</dd></div>
-      <div><dt>The switch</dt><dd>Knows which institutions take part and what each type may request. It translates IDs and directs requests. It has no central store of everyone’s records.</dd></div>
+      <div><dt>The switch</dt><dd>Knows which institutions take part and what each type may request. It translates IDs, gives out short-lived passes and keeps the access log. It has no central store of everyone’s records.</dd></div>
       <div><dt>Institutions</dt><dd>Receive changes to records they are allowed to have, and follow their own process. A bank decides what to do about a new name. The system does not decide for it.</dd></div>
       <div><dt>You</dt><dd>Have one place to approve requests, choose what to share and see who accessed your records.</dd></div>
-      <div><dt>Adapters</dt><dd>A small piece of software beside each existing system that speaks the shared language. Departments don’t have to replace what they use.</dd></div>
+      <div><dt>Adapters</dt><dd>A small piece of software beside each existing system that speaks the shared language and checks passes. Departments don’t have to replace what they use.</dd></div>
     </dl>
   </div>
 </div></section>
@@ -74,9 +75,10 @@
   <div>
     <ol>
       <li>The owner checks the change and adds it to its own log, with a digital signature.</li>
-      <li>Each institution with access reads that log from the point where it last stopped.</li>
+      <li>An institution asks the switch for access. The switch checks the rules, translates the ID and issues a pass. The pass says who may read what, and it expires soon.</li>
+      <li>The institution shows the pass to the owner, and reads the log from the point where it last stopped.</li>
       <li>It updates its own records or starts its own process.</li>
-      <li>The access is logged for you to see.</li>
+      <li>The owner reports the access to the switch, which adds it to the log you can see.</li>
     </ol>
     <p>Nothing is broadcast to everyone, and there is no central list of all events. Institutions collect what they are allowed to have, when they are ready.</p>
   </div>
@@ -110,8 +112,8 @@
         <tr><th scope="row">Millions of updates</th><td>Institutions collect changes themselves. If one arrives twice, its ID shows that it is a repeat</td></tr>
         <tr><th scope="row">Things arriving out of order</th><td>Each event names the one it acts on. A reversal waits until the original has arrived</td></tr>
         <tr><th scope="row">An institution goes offline</th><td>It reads what it missed when it comes back</td></tr>
-        <tr><th scope="row">The switch could see too much</th><td>Record contents are encrypted between the owner and the institution, so the switch can’t read them</td></tr>
-        <tr><th scope="row">The switch goes down</th><td>It runs in several places at once</td></tr>
+        <tr><th scope="row">The switch could see too much</th><td>Records never pass through it. It sees who asks for which kind of record, but not what is in it. How much of that it should keep is <a href="#discussion">open for discussion</a></td></tr>
+        <tr><th scope="row">The switch goes down</th><td>It runs in several places at once, and passes already issued work until they expire</td></tr>
         <tr><th scope="row">Older systems</th><td>An adapter sits beside each one</td></tr>
         <tr><th scope="row">Future quantum computers</th><td>Every key and format has a version, so it can be replaced with a stronger one</td></tr>
       </tbody>
@@ -119,13 +121,27 @@
   </div>
 </div></section>
 <section class="band sec"><div>
-  <h2>Not settled yet</h2>
+  <h2 id="discussion">Open for discussion: what the switch keeps</h2>
   <div>
-    <p>Two parts of the design still need a decision:</p>
+    <p>The switch never holds your records. But it has to know something, and even that is sensitive. A list of the institutions you deal with could show a hospital, a lender or a court.</p>
+    <p><strong>Our current choice</strong> is that the switch keeps the list of members, the rules, your permissions and the full access log. You can then see and withdraw everything in one place, and an institution can’t hide an access by leaving it out of its own log.</p>
+    <p><strong>The risk</strong> is that one break-in, or one curious insider, could reveal every institution a person deals with. We are not sure this is the right balance. These are the alternatives:</p>
+    <table>
+      <thead><tr><th scope="col">Option</th><th scope="col">Better</th><th scope="col">Worse</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Everything in one place (current choice)</th><td>Simple to build, check and show to you</td><td>The most to lose if it leaks</td></tr>
+        <tr><th scope="row">Permissions only</th><td>No full history in the middle. Each owner keeps its own access log</td><td>Your app must collect the logs from every owner</td></tr>
+        <tr><th scope="row">Almost nothing</th><td>The most private. Owners keep the permissions too</td><td>Hard to see or withdraw everything in one place</td></tr>
+      </tbody>
+    </table>
+    <p>If we keep the current choice, we still need to answer:</p>
     <ul>
-      <li><strong>The path of the data.</strong> Records could move directly between institutions, with the switch only giving permission. Or they could pass through the switch in encrypted form.</li>
-      <li><strong>What the switch keeps.</strong> It needs a list of members, permissions and some logs. Even without any records, those could show which institutions you deal with. What it keeps, for how long, and who can see it must be decided carefully.</li>
+      <li>How long should the log be kept?</li>
+      <li>Who may see it, and who checks them?</li>
+      <li>Could it be encrypted so that only you can read it?</li>
+      <li>Should it be split, so that no single organization holds all of it?</li>
     </ul>
+    <p>Tell us what you would choose, and why: <a href="mailto:contact@one9x.org?subject=What%20the%20switch%20keeps">contact@one9x.org</a>.</p>
   </div>
 </div></section>
 <p class="band next"><a href="identity.html">Next: Separate IDs</a></p>
