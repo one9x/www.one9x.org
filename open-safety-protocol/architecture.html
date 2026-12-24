@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture | OSP | One9x Org</title>
+<meta name="description" content="How OSP is put together: apps, ways to send an alert, the network that finds help, and what each of them is allowed to see.">
+<link rel="canonical" href="https://one9x.org/open-safety-protocol/architecture.html">
+<meta property="og:title" content="Architecture | OSP | One9x Org">
+<meta property="og:description" content="How OSP is put together: apps, ways to send an alert, the network that finds help, and what each of them is allowed to see.">
+<meta property="og:url" content="https://one9x.org/open-safety-protocol/architecture.html">
+<meta name="theme-color" content="#161616">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+  <a class="home" href="/"><img src="/logo.svg" width="135" height="140" alt="">One9x Org</a>
+  <nav aria-label="Main">
+    <a href="/#projects">Projects</a>
+    <a href="/#source">Source</a>
+    <a href="https://blog.one9x.org/">Blog</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="band project osp hero plain"><div>
+  <div class="copy">
+    <p class="status">Open Safety Protocol</p>
+    <h1>How the pieces fit together.</h1>
+    <p class="lead">The system design behind OSP: what each part does, what it is allowed to see, and how one record ties everything together.</p>
+  </div>
+</div></section>
+<nav class="band sub" aria-label="Open Safety Protocol"><div>
+  <a href="/open-safety-protocol/">Overview</a>
+  <a href="/open-safety-protocol/architecture.html" aria-current=page>Architecture</a>
+  <a href="/open-safety-protocol/alerts.html">Raising an alert</a>
+  <a href="/open-safety-protocol/transports.html">Ways out</a>
+  <a href="/open-safety-protocol/volunteers.html">Volunteers</a>
+  <a href="/open-safety-protocol/safety.html">Safety and privacy</a>
+  <a href="/open-safety-protocol/comparison.html">Comparison</a>
+  <a href="/open-safety-protocol/status.html">Status and plans</a>
+</div></nav>
+<section class="band notice"><div>
+  <p><strong>This is a draft design. Nothing here has been built or independently reviewed.</strong> In an emergency, contact your local emergency number. In India, call 112.</p>
+</div></section>
+<section class="band sec wide"><div>
+  <h2>The parts</h2>
+  <div>
+    <div class="flow">
+      <div><h3>Raise it</h3><ul><li>Phone app</li><li>Panic button or sensor</li><li>Trusted person, with permission</li></ul></div>
+      <div><h3>Carry it</h3><ul><li>Internet</li><li>SMS</li><li>Satellite</li><li>Nearby relay device</li></ul></div>
+      <div class="core"><h3>OSP network</h3><ul><li>Keeps the incident record</li><li>Runs the levels and timers</li><li>Finds volunteers nearby</li><li>Controls who sees the location</li></ul></div>
+      <div><h3>Respond</h3><ul><li>Verified volunteers</li><li>Trusted contacts</li><li>Emergency services</li></ul></div>
+    </div>
+    <p>Apps only raise alerts and show their status. Finding volunteers and protecting locations happens inside the network, so people get the same protection whichever app they use.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>What each part does</h2>
+  <div>
+    <dl>
+      <div><dt>The app</dt><dd>Listens for the ways you can raise an alert, runs the check-in timer, records evidence on the phone, and sends everything by the best route available. If there is no route, it keeps the messages and tries again.</dd></div>
+      <div><dt>The route</dt><dd>Carries the alert to the network. It can be the internet, an SMS, a satellite or a relay device. It passes the alert on and has no say in what happens next.</dd></div>
+      <div><dt>The network</dt><dd>Checks that an alert is genuine, keeps the incident record, raises the level when a deadline passes, finds volunteers and decides when the exact location can be shared.</dd></div>
+      <div><dt>Volunteers</dt><dd>Say yes or no to an alert, go to the place, keep each other informed and report how it ended.</dd></div>
+      <div><dt>Trusted contacts</dt><dd>People you choose. They can see your live location from the Concern level up. With your permission, they can also raise an alert for you.</dd></div>
+      <div><dt>Emergency services</dt><dd>Notified at the highest level. OSP works alongside them and does not replace them.</dd></div>
+    </dl>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>One incident, one record</h2>
+  <div>
+    <p>Every incident is a list of events that only ever grows. Nothing is edited or deleted. The current state, such as “Alert, two volunteers on the way”, is worked out by reading the list from the start.</p>
+    <p>This has two benefits. Events can arrive late, twice or out of order and the result is still the same. And the list is also a complete history of who did what and when, without a separate logging system.</p>
+    <p>The draft defines 15 kinds of event:</p>
+    <table>
+      <thead><tr><th scope="col">From</th><th scope="col">Events</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The person in danger</th><td>Alert opened, location updated, level raised, checked in, cancel requested</td></tr>
+        <tr><th scope="row">A trusted person</th><td>Alert raised on someone’s behalf</td></tr>
+        <tr><th scope="row">Volunteers and the network</th><td>Offer sent, accepted, declined, exact location released, volunteer withdrew, volunteer arrived, note added</td></tr>
+        <tr><th scope="row">The record itself</th><td>Evidence added, incident closed</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Who sees what</h2>
+  <div>
+    <table>
+      <thead><tr><th scope="col">Who</th><th scope="col">Sees</th><th scope="col">Does not see</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The app</th><td>Status, number of volunteers, rough arrival time</td><td>Who the volunteers are, what their notes say, or that a cancel was forced</td></tr>
+        <tr><th scope="row">Volunteers</th><td>The area, the level, a rough distance and how many others accepted. The exact place after two accept</td><td>The exact place before that, apart from the <a href="volunteers.html">SOS exception</a></td></tr>
+        <tr><th scope="row">Trusted contacts</th><td>Live location, from the Concern level up</td><td>Your location while you are only on Watch</td></tr>
+        <tr><th scope="row">Relay devices</th><td>The alert they pass on</td><td>Your name. Hiding the location from them is <a href="safety.html">still to be designed</a></td></tr>
+        <tr><th scope="row">The network operator</th><td>The full record, including who is involved</td><td>It is a trusted role, so access to evidence is itself recorded</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Design rules</h2>
+  <div>
+    <dl>
+      <div><dt>Nothing is overwritten</dt><dd>Every change is a new event. The history is always complete.</dd></div>
+      <div><dt>Silence raises the alarm</dt><dd>From Concern up, every level has a deadline. If it passes without a check-in, the level goes up.</dd></div>
+      <div><dt>A forced cancel looks real</dt><dd>Nothing on the phone or in the message shows which PIN was used.</dd></div>
+      <div><dt>Area first, place later</dt><dd>Volunteers see an area until two of them accept. Each release of the exact place is recorded.</dd></div>
+      <div><dt>Apps get a rough view</dt><dd>They see a status and some numbers, never personal details about volunteers.</dd></div>
+      <div><dt>Repeats are normal</dt><dd>The same alert may arrive several times by different routes. It counts once.</dd></div>
+    </dl>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>How an app joins</h2>
+  <div>
+    <p>OSP is meant for many apps, not one. Our own app would follow the same rules and pass the same tests as any other.</p>
+    <ul>
+      <li><strong>An app may</strong> open an incident, send its own user’s location, raise the level, request a cancel and receive status updates.</li>
+      <li><strong>An app may not</strong> see volunteers’ details, their notes, a forced cancel or another app’s incidents.</li>
+      <li><strong>Before going live</strong>, it must pass tests that check repeated messages, the cancel steps and how it asks for consent.</li>
+      <li><strong>If it misbehaves</strong>, the network can limit it or switch it off.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>One operator, then many</h2>
+  <div>
+    <p>The first pilot has one operator. It is the quickest way to test the idea, and it matches the draft as written. The goal after that is a network of independent servers.</p>
+    <div class="flow">
+      <div><h3>Your server</h3><ul><li>Holds the live details of your alert</li></ul></div>
+      <div class="core"><h3>Shared with others</h3><ul><li>There is an emergency</li><li>The area it is in</li><li>Where to get the live details</li></ul></div>
+      <div><h3>Other servers</h3><ul><li>Alert their own volunteers in that area</li></ul></div>
+    </div>
+    <p>Servers would tell each other only those three things. Everyone reads the live details from the source, so an old copy can’t bring back an alert that has ended.</p>
+    <p>To survive a failure, each active alert would also be copied to two or three nearby servers. The copies follow the same access rules and expire together.</p>
+    <p>How servers prove they can be trusted, and who decides, is <a href="status.html">still open</a>.</p>
+  </div>
+</div></section>
+<p class="band next"><a href="alerts.html">Next: Raising an alert</a></p>
+</main>
+
+<footer class="band"><div>
+  <div>
+    <h2>Say hello</h2>
+    <p>Questions, ideas or a bug to report: write to <a href="mailto:contact@one9x.org">contact@one9x.org</a>, or find us on <a href="https://x.com/one9x_offical">X</a>.</p>
+  </div>
+  <ul>
+    <li><a href="https://vartalap.one9x.org/">Vartalap</a></li>
+    <li><a href="/open-safety-protocol/">Open Safety Protocol</a></li>
+    <li><a href="/information-sharing/">Information sharing</a></li>
+  </ul>
+  <ul>
+    <li><a href="/security-disclosure-policy.html">Security disclosure policy</a></li>
+    <li><a href="/data-deletion.html">Data deletion</a></li>
+    <li><a href="/pgp.txt">PGP key</a></li>
+  </ul>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separate IDs | Information sharing | One9x Org</title>
+<meta name="description" content="How the proposal gives each person a separate ID at every institution, and lets institutions exchange records without a shared public number.">
+<link rel="canonical" href="https://one9x.org/information-sharing/identity.html">
+<meta property="og:title" content="Separate IDs | Information sharing | One9x Org">
+<meta property="og:description" content="How the proposal gives each person a separate ID at every institution, and lets institutions exchange records without a shared public number.">
+<meta property="og:url" content="https://one9x.org/information-sharing/identity.html">
+<meta name="theme-color" content="#161616">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+  <a class="home" href="/"><img src="/logo.svg" width="135" height="140" alt="">One9x Org</a>
+  <nav aria-label="Main">
+    <a href="/#projects">Projects</a>
+    <a href="/#source">Source</a>
+    <a href="https://blog.one9x.org/">Blog</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="band project sharing hero plain"><div>
+  <div class="copy">
+    <p class="status">Cross-Institution Information Sharing</p>
+    <h1>A different ID at every institution.</h1>
+    <p class="lead">If every record carries the same number, a few leaked databases are enough to piece together a whole life. The proposal avoids that.</p>
+  </div>
+</div></section>
+<nav class="band sub" aria-label="Cross-Institution Information Sharing"><div>
+  <a href="/information-sharing/">Overview</a>
+  <a href="/information-sharing/architecture.html">Architecture</a>
+  <a href="/information-sharing/identity.html" aria-current=page>Separate IDs</a>
+  <a href="/information-sharing/access.html">Access and permission</a>
+  <a href="/information-sharing/life-events.html">Life events</a>
+  <a href="/information-sharing/existing-records.html">Existing records</a>
+  <a href="/information-sharing/status.html">Status and plans</a>
+</div></nav>
+<section class="band notice"><div>
+  <p><strong>This is a proposal, not a working system.</strong> It is not affiliated with any government. India is the working example.</p>
+</div></section>
+<section class="band sec"><div>
+  <h2>The problem with one number</h2>
+  <div>
+    <p>Many countries give each person one public number. In India, that is Aadhaar. It is printed, photocopied and shared all the time, and you can’t easily change it.</p>
+    <p>If banks, hospitals and universities all file records under that number, anyone holding two leaked databases can join them. The number was meant to identify you, but it ends up linking everything about you.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>How separate IDs work</h2>
+  <div>
+    <ol>
+      <li>Each person has one secret root ID. The identity authority keeps it in secure hardware, and nobody uses it directly.</li>
+      <li>A public number such as Aadhaar only points to that root. It is not used to file records.</li>
+      <li>When you join a university or open a bank account, that institution gets its own ID for you, made from your root and the institution’s key.</li>
+      <li>The same person always gets the same ID at the same institution, but a different one everywhere else.</li>
+    </ol>
+    <p>So the bank may know you as 7F3A and the university as C91E. Nothing in the two IDs shows that they are the same person.</p>
+  </div>
+</div></section>
+<section class="band sec wide"><div>
+  <h2>How institutions still work together</h2>
+  <div>
+    <div class="flow">
+      <div><h3>University asks</h3><ul><li>Can I see this person’s birth record?</li><li>It knows you as C91E</li></ul></div>
+      <div class="core"><h3>Switch translates</h3><ul><li>Turns one ID into the other</li><li>Sees neither ID</li><li>Never sees your root</li></ul></div>
+      <div><h3>Registrar answers</h3><ul><li>It knows you as 5D08</li><li>It sends the record the university may have</li></ul></div>
+    </div>
+    <p>The switch can do this without reading the IDs because of a kind of encryption that can be converted while it stays locked. The method comes from <a href="https://www.cs.ru.nl/~everheul/presentations/The_Dutch_eID.pdf">research for the Dutch digital ID</a>.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>When something goes wrong</h2>
+  <div>
+    <table>
+      <thead><tr><th scope="col">What happens</th><th scope="col">What the design does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Two institutions merge</th><td>The switch issues one conversion, and the institution updates its IDs in one batch. Old and new IDs both work during the change</td></tr>
+        <tr><th scope="row">An institution’s key leaks</th><td>The same process replaces all of its IDs</td></tr>
+        <tr><th scope="row">A person’s root leaks</th><td>A new root is issued for that person, and institutions are told to update</td></tr>
+        <tr><th scope="row">A database leaks</th><td>Its IDs mean nothing to anyone else</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>What it does not do</h2>
+  <div>
+    <p>Separate IDs stop records from being joined by number. They don’t stop someone from matching a name, a date of birth and an address by hand. That is why the <a href="access.html">limits on access</a> matter as well.</p>
+    <p>An ID here is also not a password. Knowing someone’s ID at a bank does not let you act as them.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Not only for Aadhaar</h2>
+  <div>
+    <p>Aadhaar is the example because India is our working example. The design needs an identity authority and a secret root. It does not need any particular national ID.</p>
+  </div>
+</div></section>
+<p class="band next"><a href="access.html">Next: Access and permission</a></p>
+</main>
+
+<footer class="band"><div>
+  <div>
+    <h2>Say hello</h2>
+    <p>Questions, ideas or a bug to report: write to <a href="mailto:contact@one9x.org">contact@one9x.org</a>, or find us on <a href="https://x.com/one9x_offical">X</a>.</p>
+  </div>
+  <ul>
+    <li><a href="https://vartalap.one9x.org/">Vartalap</a></li>
+    <li><a href="/open-safety-protocol/">Open Safety Protocol</a></li>
+    <li><a href="/information-sharing/">Information sharing</a></li>
+  </ul>
+  <ul>
+    <li><a href="/security-disclosure-policy.html">Security disclosure policy</a></li>
+    <li><a href="/data-deletion.html">Data deletion</a></li>
+    <li><a href="/pgp.txt">PGP key</a></li>
+  </ul>
+</div></footer>
+</body>
+</html>

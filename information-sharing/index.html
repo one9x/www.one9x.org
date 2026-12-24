@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-Institution Information Sharing | One9x Org</title>
+<meta name="description" content="A proposal that lets institutions share verified record updates directly, so people don’t have to prove the same change again and again.">
+<link rel="canonical" href="https://one9x.org/information-sharing/">
+<meta property="og:title" content="Cross-Institution Information Sharing | One9x Org">
+<meta property="og:description" content="A proposal that lets institutions share verified record updates directly, so people don’t have to prove the same change again and again.">
+<meta property="og:url" content="https://one9x.org/information-sharing/">
+<meta name="theme-color" content="#161616">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+  <a class="home" href="/"><img src="/logo.svg" width="135" height="140" alt="">One9x Org</a>
+  <nav aria-label="Main">
+    <a href="/#projects">Projects</a>
+    <a href="/#source">Source</a>
+    <a href="https://blog.one9x.org/">Blog</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="band project sharing hero"><div>
+  <div class="copy">
+    <p class="status">Cross-Institution Information Sharing: proposal</p>
+    <h1>Change it once. Every institution that needs it knows.</h1>
+    <p class="lead">When your name, address or family situation changes, you shouldn’t have to carry the same documents from office to office. We propose a secure way for institutions to share those updates directly.</p>
+    <p class="actions"><a class="btn" href="/information-sharing/architecture.html">See the architecture</a></p>
+  </div>
+  <img src="/images/information-sharing.svg" width="480" height="350" alt="A name is changed once by the authority that owns it. A bank, a university and an insurer are all updated, and each knows the person by a different ID.">
+</div></section>
+<nav class="band sub" aria-label="Cross-Institution Information Sharing"><div>
+  <a href="/information-sharing/" aria-current=page>Overview</a>
+  <a href="/information-sharing/architecture.html">Architecture</a>
+  <a href="/information-sharing/identity.html">Separate IDs</a>
+  <a href="/information-sharing/access.html">Access and permission</a>
+  <a href="/information-sharing/life-events.html">Life events</a>
+  <a href="/information-sharing/existing-records.html">Existing records</a>
+  <a href="/information-sharing/status.html">Status and plans</a>
+</div></nav>
+<section class="band notice"><div>
+  <p><strong>This is a proposal, not a working system.</strong> It is not affiliated with any government.</p>
+</div></section>
+<section class="band sec"><div>
+  <h2>The problem</h2>
+  <div>
+    <p>Every institution keeps its own copy of who you are, and the copies drift apart.</p>
+    <ul>
+      <li><strong>One change, many updates.</strong> Correcting your name can mean a separate process for every document.</li>
+      <li><strong>Life events create paperwork.</strong> A birth, a marriage or a death can involve several offices.</li>
+      <li><strong>You carry the proof.</strong> When records disagree, you collect the evidence.</li>
+    </ul>
+    <p>India is our working example, but the problem exists in many countries.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>How it would work</h2>
+  <div>
+    <ol>
+      <li><strong>Each fact has one owner.</strong> A birth registrar owns birth details, for example. Only the owner can publish a change.</li>
+      <li><strong>The owner publishes a signed update</strong> in its own log.</li>
+      <li><strong>Institutions with access receive it</strong> and start their own process.</li>
+      <li><strong>You can see what was accessed</strong>, by which institution and when.</li>
+    </ol>
+    <p>The system only shares information. Institutions still make their own decisions, and disputes stay with the courts.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>What it could look like</h2>
+  <div>
+    <dl>
+      <div><dt>A death in the family</dt><dd>It is recorded once. Banks are notified and freeze the accounts, and nominees can claim from one place. If it was a mistake, the freeze is reversed.</dd></div>
+      <div><dt>A new name</dt><dd>You change it once. Institutions you gave access to receive it, and your degree shows your current name.</dd></div>
+      <div><dt>A marriage</dt><dd>You ask your insurer to add your partner. It checks the marriage record itself.</dd></div>
+      <div><dt>A new baby</dt><dd>The birth reaches the population registry. Your insurer and employer hear only if you share it.</dd></div>
+      <div><dt>A new city</dt><dd>Your current address changes. Your permanent address stays as it is.</dd></div>
+    </dl>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Principles</h2>
+  <div>
+    <dl>
+      <div><dt>Records stay where they are</dt><dd>There is no central store of everyone’s records. A central switch only directs requests.</dd></div>
+      <div><dt>A different ID everywhere</dt><dd>No shared public number links your records, so leaked data is harder to combine.</dd></div>
+      <div><dt>Access has limits</dt><dd>A bank could never fetch medical records.</dd></div>
+      <div><dt>Permission or legal authority</dt><dd>Every access needs one of them, and is always logged. If a court orders a delay, you see the access when the delay ends.</dd></div>
+      <div><dt>Costs need your approval</dt><dd>A higher premium, for example, waits for you to agree.</dd></div>
+      <div><dt>Mistakes can be corrected</dt><dd>History is never erased. Corrections are added to it.</dd></div>
+    </dl>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Records that already exist</h2>
+  <div>
+    <p>Each authority would link its existing records to you once. If they disagree, the most trusted source is used by default, and you can choose another qualifying record. The choice is then locked, and later changes go through the owner.</p>
+    <p>Departments keep the software they have and connect through an adapter.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Ideas it builds on</h2>
+  <div>
+    <ul>
+      <li><strong>X-Road</strong> in Estonia: institutions exchange data without one central database.</li>
+      <li><strong>UPI</strong> in India: one switch connects many banks, while the money stays with them.</li>
+      <li><strong>ONDC</strong> in India: an open network on top of systems that already exist.</li>
+      <li><strong>Dutch digital ID research:</strong> a different ID for each organization.</li>
+    </ul>
+    <p>We are not affiliated with any of them.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Where it stands</h2>
+  <div>
+    <p><strong>Covered so far:</strong> the technical design, access rules, existing records, and nine life events tested on paper.</p>
+    <p><strong>Still open:</strong></p>
+    <ul>
+      <li>Whether data moves directly between institutions or passes through the switch, encrypted</li>
+      <li>What the switch itself keeps, such as permissions and access logs, and for how long</li>
+      <li>Which authority owns each fact, and what each type of institution can request</li>
+      <li>Legal review, including data protection and Aadhaar rules in India</li>
+      <li>The event format and technical interfaces</li>
+    </ul>
+    <p>Only governments can ask departments to adopt this. Our aim is an open specification and a reference implementation they can examine and use.</p>
+  </div>
+</div></section>
+<section class="band sec more"><div>
+  <h2>Read the details</h2>
+  <div>
+    <dl>
+      <div><dt><a href="architecture.html">Architecture</a></dt><dd>The system design behind the proposal: who publishes a change, how it travels, and what the part in the middle does and does not do.</dd></div>
+      <div><dt><a href="identity.html">Separate IDs</a></dt><dd>If every record carries the same number, a few leaked databases are enough to piece together a whole life. The proposal avoids that.</dd></div>
+      <div><dt><a href="access.html">Access and permission</a></dt><dd>Making records easier to share also makes them easier to misuse. These are the rules that decide who can get what.</dd></div>
+      <div><dt><a href="life-events.html">Life events</a></dt><dd>We walked nine real situations through the design. Each one left us with a rule.</dd></div>
+      <div><dt><a href="existing-records.html">Existing records</a></dt><dd>Most people already have many records, and some of them disagree. A new system has to deal with that before it can help anyone.</dd></div>
+      <div><dt><a href="status.html">Status and plans</a></dt><dd>The technology has been done before. Law, trust and cooperation are the difficult parts, and this page lists them plainly.</dd></div>
+    </dl>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Questions</h2>
+  <div>
+    <details><summary>Is this a new national database?</summary><p>No. Records stay with the institutions that hold them today.</p></details>
+    <details><summary>Does it depend on Aadhaar?</summary><p>No. The design is not tied to one ID. In the Indian example, Aadhaar points to a person’s identity, but institutions would not use the number to link records.</p></details>
+    <details><summary>Could the police see all my records?</summary><p>No. They would need the approval the law requires, would request specific records from the department concerned, and their access would be logged.</p></details>
+    <details><summary>What if a record is wrong?</summary><p>The authority that owns it corrects it, and the correction reaches every institution with access.</p></details>
+    <details><summary>What if an institution is offline?</summary><p>It catches up from each owner’s log when it comes back.</p></details>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Get involved</h2>
+  <div>
+    <p>We welcome people from government technology, public services, privacy, law, banking and insurance, and anyone who has lived through these problems. Write to <a href="mailto:contact@one9x.org">contact@one9x.org</a>.</p>
+    <p>The full proposal is not published yet.</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div>
+  <div>
+    <h2>Say hello</h2>
+    <p>Questions, ideas or a bug to report: write to <a href="mailto:contact@one9x.org">contact@one9x.org</a>, or find us on <a href="https://x.com/one9x_offical">X</a>.</p>
+  </div>
+  <ul>
+    <li><a href="https://vartalap.one9x.org/">Vartalap</a></li>
+    <li><a href="/open-safety-protocol/">Open Safety Protocol</a></li>
+    <li><a href="/information-sharing/">Information sharing</a></li>
+  </ul>
+  <ul>
+    <li><a href="/security-disclosure-policy.html">Security disclosure policy</a></li>
+    <li><a href="/data-deletion.html">Data deletion</a></li>
+    <li><a href="/pgp.txt">PGP key</a></li>
+  </ul>
+</div></footer>
+</body>
+</html>

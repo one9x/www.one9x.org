@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ways out | OSP | One9x Org</title>
+<meta name="description" content="How an OSP alert gets out over the internet, SMS, satellite or a nearby relay device, what fits in one SMS, and who can read it on the way.">
+<link rel="canonical" href="https://one9x.org/open-safety-protocol/transports.html">
+<meta property="og:title" content="Ways out | OSP | One9x Org">
+<meta property="og:description" content="How an OSP alert gets out over the internet, SMS, satellite or a nearby relay device, what fits in one SMS, and who can read it on the way.">
+<meta property="og:url" content="https://one9x.org/open-safety-protocol/transports.html">
+<meta name="theme-color" content="#161616">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+  <a class="home" href="/"><img src="/logo.svg" width="135" height="140" alt="">One9x Org</a>
+  <nav aria-label="Main">
+    <a href="/#projects">Projects</a>
+    <a href="/#source">Source</a>
+    <a href="https://blog.one9x.org/">Blog</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="band project osp hero plain"><div>
+  <div class="copy">
+    <p class="status">Open Safety Protocol</p>
+    <h1>When one way out fails, try the next.</h1>
+    <p class="lead">Existing safety apps often fail because they need a good internet connection. OSP is designed to use whatever route is left.</p>
+  </div>
+</div></section>
+<nav class="band sub" aria-label="Open Safety Protocol"><div>
+  <a href="/open-safety-protocol/">Overview</a>
+  <a href="/open-safety-protocol/architecture.html">Architecture</a>
+  <a href="/open-safety-protocol/alerts.html">Raising an alert</a>
+  <a href="/open-safety-protocol/transports.html" aria-current=page>Ways out</a>
+  <a href="/open-safety-protocol/volunteers.html">Volunteers</a>
+  <a href="/open-safety-protocol/safety.html">Safety and privacy</a>
+  <a href="/open-safety-protocol/comparison.html">Comparison</a>
+  <a href="/open-safety-protocol/status.html">Status and plans</a>
+</div></nav>
+<section class="band notice"><div>
+  <p><strong>This is a draft design. Nothing here has been built or independently reviewed.</strong> In an emergency, contact your local emergency number. In India, call 112.</p>
+</div></section>
+<section class="band sec"><div>
+  <h2>The routes</h2>
+  <div>
+    <table>
+      <thead><tr><th scope="col">Route</th><th scope="col">When it works</th><th scope="col">What it carries</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Internet</th><td>Mobile data, Wi-Fi or satellite data</td><td>Everything: live location, evidence, volunteers’ notes</td></tr>
+        <tr><th scope="row">SMS</th><td>Any phone signal, even 2G</td><td>The alert itself, in one message</td></tr>
+        <tr><th scope="row">Satellite</th><td>No phone signal, but open sky</td><td>The same short message as SMS</td></tr>
+        <tr><th scope="row">Relay device</th><td>No signal, but a relay is nearby</td><td>The alert, passed on until it reaches the network</td></tr>
+        <tr><th scope="row">Siren</th><td>No way out at all</td><td>Nothing leaves the phone. It makes noise and keeps recording</td></tr>
+      </tbody>
+    </table>
+    <p>There is no fixed order. The phone uses the best route it can reach and may use more than one at once. In a building, a relay may work when a satellite can’t. On a mountain road, it may be the other way round.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>One alert, many copies</h2>
+  <div>
+    <p>The same alert may arrive by internet and by SMS, or through two relays. Every copy carries the same ID, so the network counts it once. This means the phone can keep trying without causing confusion.</p>
+    <p>A phone with no route keeps every message in a queue and sends it when a route appears.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>SMS</h2>
+  <div>
+    <p>SMS matters most in places like India, where phone signal reaches much further than mobile data, and messages often get through when the data network is crowded.</p>
+    <p>A full alert fits in one message: 42 bytes of data, sent as 61 characters.</p>
+    <table>
+      <thead><tr><th scope="col">Part</th><th scope="col">Bytes</th><th scope="col">What it is for</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Version</th><td>1</td><td>Which version of the format this is</td></tr>
+        <tr><th scope="row">Type</th><td>1</td><td>New alert, location, raised level, check-in or cancel</td></tr>
+        <tr><th scope="row">Device</th><td>8</td><td>A code for the phone. It is not your name or number</td></tr>
+        <tr><th scope="row">Incident</th><td>8</td><td>Which incident this belongs to</td></tr>
+        <tr><th scope="row">Number</th><td>2</td><td>The message’s place in the sequence</td></tr>
+        <tr><th scope="row">Details</th><td>14</td><td>Level, how it was raised, location, battery and time</td></tr>
+        <tr><th scope="row">Check code</th><td>8</td><td>Shows that the message is genuine and unchanged</td></tr>
+      </tbody>
+    </table>
+    <p>Only the urgent messages have an SMS form. Evidence and volunteers’ notes wait for an internet connection.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Satellite</h2>
+  <div>
+    <p>Some newer phones can reach a satellite directly where there is no network. Often the satellite simply looks like ordinary phone signal, so OSP’s internet and SMS formats work unchanged. The SMS format was kept small with this in mind.</p>
+    <p>Satellite has limits, and the design respects them:</p>
+    <ul>
+      <li><strong>It is expensive.</strong> Only Alert and SOS messages use it, never routine check-ins.</li>
+      <li><strong>It is slow.</strong> A message can take minutes, so deadlines are longer and a delay is not treated as silence.</li>
+      <li><strong>It needs open sky.</strong> It fails indoors, under trees and between tall buildings.</li>
+      <li><strong>It uses more battery.</strong> The phone tries other routes first.</li>
+    </ul>
+    <p>Some phones also have their own satellite SOS. That goes straight to emergency services, not to OSP volunteers, so the app can offer it as a last resort but can’t rely on it to reach the network.</p>
+    <p>In India, this kind of satellite service was still at the pilot stage when we looked in mid-2026. OSP does not depend on it.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Relay devices</h2>
+  <div>
+    <p>A relay is a small device fixed in place, such as on a shop wall, at a bus stop or on a campus pole. It hears a nearby phone and passes the alert on through its own connection.</p>
+    <p>Phones could pass alerts to each other too, but that only works when many people nearby have the app. Fixed relays don’t have that problem, so they can help from the first day.</p>
+    <ul>
+      <li><strong>They pass on, not change.</strong> The alert keeps its own check code. A relay adds a note that it carried the alert, and nothing else.</li>
+      <li><strong>They can stand in for GPS.</strong> A relay’s position is known in advance. If your phone has no location, the relay’s area is used, and volunteers are told where it came from.</li>
+      <li><strong>They can work in a chain.</strong> In a remote valley, one relay with a satellite link could cover everyone in range.</li>
+      <li><strong>They are watched.</strong> A relay that silently stops working is worse than none, so each one reports regularly and gaps are flagged.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Fixed panic buttons</h2>
+  <div>
+    <p>Some devices can raise an alert themselves, such as a public panic button. There is no known person behind it, so it works differently: emergency services are always notified, volunteers see that the person is not verified, and only a volunteer or operator can close it.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Who can read it on the way</h2>
+  <div>
+    <p>SMS is not private. An alert carries no name, but the phone company can see the number it came from and the location inside it. In an emergency we think that trade is worth making, but people should know about it.</p>
+    <p>Relays are different, because shops or other groups may own them. The current draft does not hide the location from them. That is <a href="safety.html">an open problem</a> we need to solve.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>When nothing works</h2>
+  <div>
+    <p>With no route at all, an alert can’t leave the phone. The app can still sound a loud siren, flash the light and keep recording. That may be enough to scare someone off, and the record is sent later if a route appears.</p>
+  </div>
+</div></section>
+<p class="band next"><a href="volunteers.html">Next: Volunteers</a></p>
+</main>
+
+<footer class="band"><div>
+  <div>
+    <h2>Say hello</h2>
+    <p>Questions, ideas or a bug to report: write to <a href="mailto:contact@one9x.org">contact@one9x.org</a>, or find us on <a href="https://x.com/one9x_offical">X</a>.</p>
+  </div>
+  <ul>
+    <li><a href="https://vartalap.one9x.org/">Vartalap</a></li>
+    <li><a href="/open-safety-protocol/">Open Safety Protocol</a></li>
+    <li><a href="/information-sharing/">Information sharing</a></li>
+  </ul>
+  <ul>
+    <li><a href="/security-disclosure-policy.html">Security disclosure policy</a></li>
+    <li><a href="/data-deletion.html">Data deletion</a></li>
+    <li><a href="/pgp.txt">PGP key</a></li>
+  </ul>
+</div></footer>
+</body>
+</html>

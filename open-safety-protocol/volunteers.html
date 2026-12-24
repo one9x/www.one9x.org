@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteers | OSP | One9x Org</title>
+<meta name="description" content="How OSP finds verified volunteers nearby, when they see the exact location, how they work together, and what is still undecided about who can volunteer.">
+<link rel="canonical" href="https://one9x.org/open-safety-protocol/volunteers.html">
+<meta property="og:title" content="Volunteers | OSP | One9x Org">
+<meta property="og:description" content="How OSP finds verified volunteers nearby, when they see the exact location, how they work together, and what is still undecided about who can volunteer.">
+<meta property="og:url" content="https://one9x.org/open-safety-protocol/volunteers.html">
+<meta name="theme-color" content="#161616">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+  <a class="home" href="/"><img src="/logo.svg" width="135" height="140" alt="">One9x Org</a>
+  <nav aria-label="Main">
+    <a href="/#projects">Projects</a>
+    <a href="/#source">Source</a>
+    <a href="https://blog.one9x.org/">Blog</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="band project osp hero plain"><div>
+  <div class="copy">
+    <p class="status">Open Safety Protocol</p>
+    <h1>Two people nearby who said yes.</h1>
+    <p class="lead">How the network finds help, what volunteers can see at each step, and how they work together once they arrive.</p>
+  </div>
+</div></section>
+<nav class="band sub" aria-label="Open Safety Protocol"><div>
+  <a href="/open-safety-protocol/">Overview</a>
+  <a href="/open-safety-protocol/architecture.html">Architecture</a>
+  <a href="/open-safety-protocol/alerts.html">Raising an alert</a>
+  <a href="/open-safety-protocol/transports.html">Ways out</a>
+  <a href="/open-safety-protocol/volunteers.html" aria-current=page>Volunteers</a>
+  <a href="/open-safety-protocol/safety.html">Safety and privacy</a>
+  <a href="/open-safety-protocol/comparison.html">Comparison</a>
+  <a href="/open-safety-protocol/status.html">Status and plans</a>
+</div></nav>
+<section class="band notice"><div>
+  <p><strong>This is a draft design. Nothing here has been built or independently reviewed.</strong> In an emergency, contact your local emergency number. In India, call 112.</p>
+</div></section>
+<section class="band sec wide"><div>
+  <h2>From alert to arrival</h2>
+  <div>
+    <div class="flow">
+      <div><h3>Offer</h3><ul><li>Verified volunteers nearby</li><li>They see only an area</li><li>The offer expires</li></ul></div>
+      <div><h3>Accept</h3><ul><li>The first person accepts</li><li>The network keeps looking for a second</li></ul></div>
+      <div class="core"><h3>Unlock</h3><ul><li>Two have accepted</li><li>Both get the exact place</li><li>The release is recorded</li></ul></div>
+      <div><h3>Arrive</h3><ul><li>They share notes</li><li>They help, or call for more</li><li>One closes with a report</li></ul></div>
+    </div>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Finding people nearby</h2>
+  <div>
+    <p>The map is divided into six-sided cells, each side about 460 metres long. The network looks for volunteers in your cell first, then in the ring of cells around it, then the next ring.</p>
+    <p>Volunteers don’t need to be tracked all day. They register the areas where they usually are, and the phone updates this only now and then. The aim is to find someone within a kilometre or two, not to follow people around.</p>
+    <p>Volunteers must be verified and in the area to open an alert, and their access expires quickly.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>What an offer shows</h2>
+  <div>
+    <ul>
+      <li>The area, as a cell on the map</li>
+      <li>The level, and how the alert was raised</li>
+      <li>A rough distance</li>
+      <li>How many others have accepted</li>
+      <li>How old the location is</li>
+    </ul>
+    <p>It never shows a name or an exact point. If nobody accepts before the offer expires, the search widens or tries another way of reaching people.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Why two people</h2>
+  <div>
+    <p>Sending one stranger to someone in danger is a risk for both of them. A person with bad intentions could volunteer to find someone alone. An attacker could raise a false alert to lure a volunteer.</p>
+    <p>Waiting for two people who don’t know each other makes both much harder. They also arrive with support.</p>
+    <p><strong>There is one exception.</strong> At SOS level, if a second volunteer can’t be found in time, one person may get the exact place. The network must then notify emergency services, have an operator watch the incident live, and record that the exception was used.</p>
+    <p>We thought about this carefully. Always waiting for two is safer against a bad volunteer, but could leave someone in serious danger with no help at all.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Working together</h2>
+  <div>
+    <p>Volunteers on the same incident share short notes, so nobody has to guess what the others are doing. Each note can carry a simple status:</p>
+    <table>
+      <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">On the way</th><td>I am coming</td></tr>
+        <tr><th scope="row">Found, safe</th><td>I found the person and they seem safe</td></tr>
+        <tr><th scope="row">Found, still in danger</th><td>I found the person and the danger is not over</td></tr>
+        <tr><th scope="row">Not found</th><td>I am here but can’t find them</td></tr>
+        <tr><th scope="row">Needs medical help</th><td>Call an ambulance</td></tr>
+        <tr><th scope="row">Needs police</th><td>Call the police</td></tr>
+        <tr><th scope="row">Stand down</th><td>It is over or was a false alarm</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>Notes are never edited.</strong> A correction is a new note that points to the old one.</li>
+      <li><strong>Every note has an author.</strong> Careless or false notes can be traced.</li>
+      <li><strong>The person in danger does not see them.</strong> Neither does their app. If an attacker is watching the phone, “two people coming from the north side” would help the wrong person.</li>
+      <li><strong>Something sensitive can go to operators only</strong>, such as a worry about another volunteer.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Changing your mind</h2>
+  <div>
+    <p>A volunteer can withdraw at any time. If that leaves only one, new volunteers see only the area again until a second person accepts. Someone who has already seen the exact place can’t unsee it, so the record keeps that fact.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Who can volunteer</h2>
+  <div>
+    <p>This part is not written yet, and it must be before any pilot. We know that volunteers need stronger checks than people asking for help, because they receive sensitive information.</p>
+    <p>Ideas on the table:</p>
+    <ul>
+      <li>Checking a government ID without storing its number</li>
+      <li>Being vouched for by an existing volunteer or a local group</li>
+      <li>Police verification, through partner organizations</li>
+      <li>Letting the person asking for help prefer women volunteers</li>
+      <li>A record of reliability, based on responses and feedback</li>
+    </ul>
+    <p>Similar services make very different choices, from professionals only to a simple sign-up by SMS. If you have run a volunteer network, <a href="mailto:contact@one9x.org">we would like to hear from you</a>.</p>
+  </div>
+</div></section>
+<p class="band next"><a href="safety.html">Next: Safety and privacy</a></p>
+</main>
+
+<footer class="band"><div>
+  <div>
+    <h2>Say hello</h2>
+    <p>Questions, ideas or a bug to report: write to <a href="mailto:contact@one9x.org">contact@one9x.org</a>, or find us on <a href="https://x.com/one9x_offical">X</a>.</p>
+  </div>
+  <ul>
+    <li><a href="https://vartalap.one9x.org/">Vartalap</a></li>
+    <li><a href="/open-safety-protocol/">Open Safety Protocol</a></li>
+    <li><a href="/information-sharing/">Information sharing</a></li>
+  </ul>
+  <ul>
+    <li><a href="/security-disclosure-policy.html">Security disclosure policy</a></li>
+    <li><a href="/data-deletion.html">Data deletion</a></li>
+    <li><a href="/pgp.txt">PGP key</a></li>
+  </ul>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status and plans | OSP | One9x Org</title>
+<meta name="description" content="The history of OSP since 2019, what has been drafted, the planned order of work, the hard problems and the open questions.">
+<link rel="canonical" href="https://one9x.org/open-safety-protocol/status.html">
+<meta property="og:title" content="Status and plans | OSP | One9x Org">
+<meta property="og:description" content="The history of OSP since 2019, what has been drafted, the planned order of work, the hard problems and the open questions.">
+<meta property="og:url" content="https://one9x.org/open-safety-protocol/status.html">
+<meta name="theme-color" content="#161616">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+  <a class="home" href="/"><img src="/logo.svg" width="135" height="140" alt="">One9x Org</a>
+  <nav aria-label="Main">
+    <a href="/#projects">Projects</a>
+    <a href="/#source">Source</a>
+    <a href="https://blog.one9x.org/">Blog</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="band project osp hero plain"><div>
+  <div class="copy">
+    <p class="status">Open Safety Protocol</p>
+    <h1>Where OSP stands, and where it goes next.</h1>
+    <p class="lead">OSP is a draft on paper. This page covers how it started, what is written, what comes next and what could stop it.</p>
+  </div>
+</div></section>
+<nav class="band sub" aria-label="Open Safety Protocol"><div>
+  <a href="/open-safety-protocol/">Overview</a>
+  <a href="/open-safety-protocol/architecture.html">Architecture</a>
+  <a href="/open-safety-protocol/alerts.html">Raising an alert</a>
+  <a href="/open-safety-protocol/transports.html">Ways out</a>
+  <a href="/open-safety-protocol/volunteers.html">Volunteers</a>
+  <a href="/open-safety-protocol/safety.html">Safety and privacy</a>
+  <a href="/open-safety-protocol/comparison.html">Comparison</a>
+  <a href="/open-safety-protocol/status.html" aria-current=page>Status and plans</a>
+</div></nav>
+<section class="band notice"><div>
+  <p><strong>This is a draft design. Nothing here has been built or independently reviewed.</strong> In an emergency, contact your local emergency number. In India, call 112.</p>
+</div></section>
+<section class="band sec"><div>
+  <h2>How it started</h2>
+  <div>
+    <p>In December 2019, a group of volunteers in India started talking about how to help people in danger faster. It followed a series of attacks on women, and the number of people dying on the roads. They saw the same weaknesses in every safety app: it needed the internet, took too many steps, and alerted people who were too far away.</p>
+    <p>The group met online, wrote down what a better system would need, and the work paused there. In July 2026 we returned to those notes and wrote the first draft of a protocol. The change of direction was important: instead of one more app, an open language that any app can use.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>From the 2019 ideas to the draft</h2>
+  <div>
+    <table>
+      <thead><tr><th scope="col">Idea in 2019</th><th scope="col">Today</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Alert someone nearby, not far away</th><td>In the draft</td></tr>
+        <tr><th scope="row">Work without internet</th><td>In the draft, by SMS, satellite or relay</td></tr>
+        <tr><th scope="row">Easy or automatic to raise</th><td>In the draft. Automatic detection comes in the second stage</td></tr>
+        <tr><th scope="row">Share a journey, and notice when it goes wrong</th><td>In the draft, as the Watch level</td></tr>
+        <tr><th scope="row">Let someone else raise the alarm</th><td>In the draft, with permission given beforehand</td></tr>
+        <tr><th scope="row">Give volunteers only the information they need</th><td>In the draft</td></tr>
+        <tr><th scope="row">Watches and separate devices</th><td>Partly. Fixed devices are drafted, wearables come later</td></tr>
+        <tr><th scope="row">Verify everyone who takes part</th><td>Not written yet</td></tr>
+        <tr><th scope="row">Emergency details on the lock screen after an accident</th><td>Not in the draft</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>What is written</h2>
+  <div>
+    <table>
+      <thead><tr><th scope="col">Document</th><th scope="col">What it covers</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Core protocol</th><td>Events, levels, cancelling, volunteers, evidence and what apps may see</td></tr>
+        <tr><th scope="row">SMS</th><td>The one-message format and how it is checked</td></tr>
+        <tr><th scope="row">Relay devices</th><td>Fixed relays, panic buttons and how far they are trusted</td></tr>
+        <tr><th scope="row">Satellite</th><td>Direct-to-phone satellite, its limits and costs</td></tr>
+        <tr><th scope="row">Message schema</th><td>The exact format of every message, for programmers</td></tr>
+        <tr><th scope="row">Volunteers</th><td>Planned, not written</td></tr>
+      </tbody>
+    </table>
+    <p>The documents still disagree with each other in a few small places. We are fixing those before publishing them. The text will use the CC BY 4.0 licence and the schema Apache-2.0, so anyone can build on them.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>The order of work</h2>
+  <div>
+    <ol>
+      <li><strong>Finish the draft.</strong> Fix the known problems, write the volunteer rules and get an outside security review.</li>
+      <li><strong>Prove it in one place.</strong> One campus or neighbourhood, with one operator. Manual alerts, the check-in timer, the four levels, SMS, trusted contacts and volunteers.</li>
+      <li><strong>Make it dependable.</strong> Evidence storage, automatic detection with a countdown, and phone calls when messages go unanswered.</li>
+      <li><strong>Extend its reach.</strong> Phone-to-phone relays, wearables, satellite, links to emergency services, and more than one server.</li>
+    </ol>
+    <p>One number shows whether it works: the time from raising an alert to a verified person standing next to you.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>What could stop it</h2>
+  <div>
+    <dl>
+      <div><dt>Too few volunteers</dt><dd>This is the biggest risk. It needs roughly one volunteer per square kilometre, so it has to start small and local.</dd></div>
+      <div><dt>Phones that close apps</dt><dd>Many phones stop background apps to save battery. For a safety app, that is a silent failure.</dd></div>
+      <div><dt>Legal responsibility</dt><dd>A volunteer could be hurt, or help could arrive too late. Training, clear terms and insurance must come first.</dd></div>
+      <div><dt>Losing trust</dt><dd>One serious misuse could end it. This is why the safety rules come before the features.</dd></div>
+    </dl>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Still open</h2>
+  <div>
+    <ul>
+      <li>How independent servers prove they can be trusted, and who decides</li>
+      <li>How to stop a dishonest server without giving anyone a central off switch</li>
+      <li>What happens to people whose server closes for good</li>
+      <li>How volunteers are verified and build a reputation</li>
+      <li>How messages are signed</li>
+      <li>How to hide the location from relay devices</li>
+      <li>How long each level waits before going up</li>
+      <li>Whether to send the person in danger a safe message such as “help is close”</li>
+    </ul>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Not for profit</h2>
+  <div>
+    <p>OSP is separate from any company. The protocol and the apps built for it here are not meant to become a paid product. We plan to register a separate organization for this work later.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Get involved</h2>
+  <div>
+    <p>We are looking for protocol engineers, security and privacy researchers, emergency responders, people who have run volunteer networks, and community and women’s safety groups. Tell us which part you would like to work on, or what we got wrong: <a href="mailto:contact@one9x.org">contact@one9x.org</a>.</p>
+  </div>
+</div></section>
+<p class="band next"><a href="/open-safety-protocol/">Back to the overview</a></p>
+</main>
+
+<footer class="band"><div>
+  <div>
+    <h2>Say hello</h2>
+    <p>Questions, ideas or a bug to report: write to <a href="mailto:contact@one9x.org">contact@one9x.org</a>, or find us on <a href="https://x.com/one9x_offical">X</a>.</p>
+  </div>
+  <ul>
+    <li><a href="https://vartalap.one9x.org/">Vartalap</a></li>
+    <li><a href="/open-safety-protocol/">Open Safety Protocol</a></li>
+    <li><a href="/information-sharing/">Information sharing</a></li>
+  </ul>
+  <ul>
+    <li><a href="/security-disclosure-policy.html">Security disclosure policy</a></li>
+    <li><a href="/data-deletion.html">Data deletion</a></li>
+    <li><a href="/pgp.txt">PGP key</a></li>
+  </ul>
+</div></footer>
+</body>
+</html>

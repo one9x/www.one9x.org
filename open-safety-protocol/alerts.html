@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raising an alert | OSP | One9x Org</title>
+<meta name="description" content="The four OSP levels, the ways to raise an alert, how the level goes up, how to cancel, and what happens if someone forces you to cancel.">
+<link rel="canonical" href="https://one9x.org/open-safety-protocol/alerts.html">
+<meta property="og:title" content="Raising an alert | OSP | One9x Org">
+<meta property="og:description" content="The four OSP levels, the ways to raise an alert, how the level goes up, how to cancel, and what happens if someone forces you to cancel.">
+<meta property="og:url" content="https://one9x.org/open-safety-protocol/alerts.html">
+<meta name="theme-color" content="#161616">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+  <a class="home" href="/"><img src="/logo.svg" width="135" height="140" alt="">One9x Org</a>
+  <nav aria-label="Main">
+    <a href="/#projects">Projects</a>
+    <a href="/#source">Source</a>
+    <a href="https://blog.one9x.org/">Blog</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="band project osp hero plain"><div>
+  <div class="copy">
+    <p class="status">Open Safety Protocol</p>
+    <h1>From a quiet timer to a call for help.</h1>
+    <p class="lead">How an alert starts, how it grows, and how it ends, including when someone is forcing you to end it.</p>
+  </div>
+</div></section>
+<nav class="band sub" aria-label="Open Safety Protocol"><div>
+  <a href="/open-safety-protocol/">Overview</a>
+  <a href="/open-safety-protocol/architecture.html">Architecture</a>
+  <a href="/open-safety-protocol/alerts.html" aria-current=page>Raising an alert</a>
+  <a href="/open-safety-protocol/transports.html">Ways out</a>
+  <a href="/open-safety-protocol/volunteers.html">Volunteers</a>
+  <a href="/open-safety-protocol/safety.html">Safety and privacy</a>
+  <a href="/open-safety-protocol/comparison.html">Comparison</a>
+  <a href="/open-safety-protocol/status.html">Status and plans</a>
+</div></nav>
+<section class="band notice"><div>
+  <p><strong>This is a draft design. Nothing here has been built or independently reviewed.</strong> In an emergency, contact your local emergency number. In India, call 112.</p>
+</div></section>
+<section class="band sec"><div>
+  <h2>Ways to raise an alert</h2>
+  <div>
+    <p>In danger, there may be no time to unlock a phone and find an app. The design allows several ways to start:</p>
+    <table>
+      <thead><tr><th scope="col">Way</th><th scope="col">How it works</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Buttons and gestures</th><td>Pressing the power button several times, holding the volume button, or shaking the phone</td></tr>
+        <tr><th scope="row">Check-in timer</th><td>You start it before a walk or a trip. If you don’t check in, it acts for you</td></tr>
+        <tr><th scope="row">Automatic detection</th><td>The phone notices something like a scream, a fall or a sudden stop. It never sends an alert straight away: a loud countdown gives you time to cancel with your PIN</td></tr>
+        <tr><th scope="row">A trusted person</th><td>Someone you gave permission to raises it for you</td></tr>
+        <tr><th scope="row">A fixed panic button</th><td>A button on a wall or a pole, for people without a phone in hand</td></tr>
+      </tbody>
+    </table>
+    <p>Buttons, gestures and timers work without any connection. The alert leaves as soon as there is a <a href="transports.html">way out</a>.</p>
+  </div>
+</div></section>
+<section class="band sec wide"><div>
+  <h2>Four levels</h2>
+  <div>
+    <div class="flow">
+      <div class="l1"><h3>Watch</h3><ul><li>You want someone to notice if you don’t check in</li><li>A timer runs</li><li>Nobody sees your location</li></ul></div>
+      <div class="l2"><h3>Concern</h3><ul><li>A check-in was missed or something seems wrong</li><li>Trusted contacts see your live location</li><li>You are asked to confirm you’re safe</li></ul></div>
+      <div class="l3"><h3>Alert</h3><ul><li>You need help</li><li>Nearby volunteers are notified</li><li>They see an area first</li></ul></div>
+      <div class="l4"><h3>SOS</h3><ul><li>You are in serious danger</li><li>Emergency services are notified too</li><li>Evidence is preserved</li></ul></div>
+    </div>
+    <p>Levels let the response match the situation. A missed check-in should not send strangers to your door, but a call for help should not wait for a phone call from a friend.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>How the level changes</h2>
+  <div>
+    <p><strong>Going up is easy.</strong> You can raise it yourself, a trusted person can raise it, or a deadline can pass. From Concern up, every level has a deadline. If nobody checks in before it ends, the level goes up by one.</p>
+    <p><strong>Going down is hard.</strong> It takes your PIN, or a report from a volunteer or operator who has confirmed you are safe. A late or repeated message can never lower the level by accident.</p>
+    <p><strong>Missing messages count too.</strong> Each message has a number. If some go missing during an alert, the network treats the gap as a warning sign.</p>
+    <p>How long each deadline lasts is not fixed yet. It needs real data from a pilot.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>An example: a walk home</h2>
+  <div>
+    <ol>
+      <li>You start a timer for a 20-minute walk. This is Watch. Nobody sees where you are.</li>
+      <li>You don’t check in. The level becomes Concern. Your sister, a trusted contact, can now see your live location, and your phone asks if you’re safe.</li>
+      <li>You don’t answer. The level becomes Alert. Volunteers nearby are told that someone in the area needs help.</li>
+      <li>Two accept, and both get your exact location.</li>
+      <li>One finds you, sees that you have hurt your ankle and calls for medical help. They close the incident with a short report.</li>
+    </ol>
+    <p>If you had arrived safely and simply forgotten, your PIN would have ended it at any step.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Cancelling</h2>
+  <div>
+    <p>You choose a PIN when you sign up. Cancelling always needs it, so someone who grabs your phone can’t simply press “cancel”.</p>
+    <p>The PIN itself is never stored on the phone or sent. The phone turns it into a one-time proof using a deliberately slow calculation, and the network checks that proof. The proof is small enough to fit in an SMS, so you can cancel without internet.</p>
+    <p>Repeated wrong PINs during an alert are treated as a sign of danger and raise the level.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>If someone forces you to cancel</h2>
+  <div>
+    <p>You also choose a second PIN. Use it if someone is making you cancel.</p>
+    <ul>
+      <li><strong>Your phone shows the same “cancelled” screen.</strong> The app you used is told it was cancelled too.</li>
+      <li><strong>The network raises the level to SOS.</strong> Volunteers are told that the cancel was forced.</li>
+      <li><strong>Nothing gives it away.</strong> The message looks the same for both PINs, and the phone holds nothing that shows which one was used.</li>
+    </ul>
+    <p>This is one of the most sensitive parts of the design. Our review found that the first draft of the PIN check would not work as written. We have a corrected version, and it needs an outside security review before any pilot.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Raising an alert for someone else</h2>
+  <div>
+    <p>A parent, partner or friend may realise something is wrong before you can act. You can give them permission in advance to raise an alert for you.</p>
+    <ul>
+      <li>You decide who can do it, the highest level they can raise, and for how long.</li>
+      <li>Without that permission, the request is refused and recorded. This prevents false alerts used to harass someone.</li>
+      <li>The alert uses your last known location. Volunteers are told how old it is.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>How an incident ends</h2>
+  <div>
+    <table>
+      <thead><tr><th scope="col">Ending</th><th scope="col">What it means</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Resolved</th><td>A volunteer, an operator or you confirmed that you are safe</td></tr>
+        <tr><th scope="row">Cancelled</th><td>You ended it with your PIN</td></tr>
+        <tr><th scope="row">Expired</th><td>It ran out of time without any confirmation. Every one of these must be reviewed</td></tr>
+        <tr><th scope="row">False alarm</th><td>Decided afterwards, in a review. Repeated false alarms have consequences</td></tr>
+      </tbody>
+    </table>
+    <p>A closed incident is never reopened. If something happens again, a new incident starts and can point to the old one.</p>
+  </div>
+</div></section>
+<p class="band next"><a href="transports.html">Next: Ways out</a></p>
+</main>
+
+<footer class="band"><div>
+  <div>
+    <h2>Say hello</h2>
+    <p>Questions, ideas or a bug to report: write to <a href="mailto:contact@one9x.org">contact@one9x.org</a>, or find us on <a href="https://x.com/one9x_offical">X</a>.</p>
+  </div>
+  <ul>
+    <li><a href="https://vartalap.one9x.org/">Vartalap</a></li>
+    <li><a href="/open-safety-protocol/">Open Safety Protocol</a></li>
+    <li><a href="/information-sharing/">Information sharing</a></li>
+  </ul>
+  <ul>
+    <li><a href="/security-disclosure-policy.html">Security disclosure policy</a></li>
+    <li><a href="/data-deletion.html">Data deletion</a></li>
+    <li><a href="/pgp.txt">PGP key</a></li>
+  </ul>
+</div></footer>
+</body>
+</html>

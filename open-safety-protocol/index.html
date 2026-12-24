@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Safety Protocol (OSP) | One9x Org</title>
+<meta name="description" content="An open draft protocol for personal safety alerts that work across apps, reach nearby volunteers and protect the location of the person in distress.">
+<link rel="canonical" href="https://one9x.org/open-safety-protocol/">
+<meta property="og:title" content="Open Safety Protocol (OSP) | One9x Org">
+<meta property="og:description" content="An open draft protocol for personal safety alerts that work across apps, reach nearby volunteers and protect the location of the person in distress.">
+<meta property="og:url" content="https://one9x.org/open-safety-protocol/">
+<meta name="theme-color" content="#161616">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+  <a class="home" href="/"><img src="/logo.svg" width="135" height="140" alt="">One9x Org</a>
+  <nav aria-label="Main">
+    <a href="/#projects">Projects</a>
+    <a href="/#source">Source</a>
+    <a href="https://blog.one9x.org/">Blog</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="band project osp hero"><div>
+  <div class="copy">
+    <p class="status">Open Safety Protocol: draft specification</p>
+    <h1>Help should not depend on which app you installed.</h1>
+    <p class="lead">OSP is a shared, open language for safety alerts. Any app, device or community can build on it, so people who need help can reach people who can give it.</p>
+    <p class="actions"><a class="btn" href="/open-safety-protocol/architecture.html">See the architecture</a></p>
+  </div>
+  <img src="/images/osp.svg" width="480" height="330" alt="Two maps. First, volunteers see only an area. After two accept, they see the exact place.">
+</div></section>
+<nav class="band sub" aria-label="Open Safety Protocol"><div>
+  <a href="/open-safety-protocol/" aria-current=page>Overview</a>
+  <a href="/open-safety-protocol/architecture.html">Architecture</a>
+  <a href="/open-safety-protocol/alerts.html">Raising an alert</a>
+  <a href="/open-safety-protocol/transports.html">Ways out</a>
+  <a href="/open-safety-protocol/volunteers.html">Volunteers</a>
+  <a href="/open-safety-protocol/safety.html">Safety and privacy</a>
+  <a href="/open-safety-protocol/comparison.html">Comparison</a>
+  <a href="/open-safety-protocol/status.html">Status and plans</a>
+</div></nav>
+<section class="band notice"><div>
+  <p><strong>OSP is not an emergency service and is not ready for real emergencies.</strong> If you are in danger, contact your local emergency number. In India, call 112.</p>
+</div></section>
+<section class="band sec"><div>
+  <h2>Why</h2>
+  <div>
+    <p>This began in December 2019 as a volunteer discussion. Existing safety apps kept failing in the same ways:</p>
+    <ul>
+      <li>They need a reliable internet connection.</li>
+      <li>They take too many steps, when there may be only seconds.</li>
+      <li>They alert people far away, not the person who could arrive first.</li>
+      <li>Each app keeps its own separate group of users.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>How it would work</h2>
+  <div>
+    <ol>
+      <li><strong>Someone raises an alert</strong> from an app or a device. A trusted person can raise one for them, with permission given beforehand.</li>
+      <li><strong>It goes out by whatever works:</strong> internet, SMS, satellite or a nearby relay device.</li>
+      <li><strong>Verified volunteers in the area are notified.</strong> At first they see only an approximate area, and their access expires quickly.</li>
+      <li><strong>The exact place is normally shared after two accept.</strong> If someone is in serious danger and a second volunteer can’t be found in time, one can see it, and emergency services are notified too.</li>
+      <li><strong>Every step is recorded</strong>, from the first alert to the end.</li>
+    </ol>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Four levels</h2>
+  <div>
+    <table class="levels">
+      <thead><tr><th scope="col">Level</th><th scope="col">What it means</th><th scope="col">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Watch</th><td>Notice if I don’t check in, such as on a walk home.</td><td>A timer runs. Nobody sees your location.</td></tr>
+        <tr><th scope="row">Concern</th><td>A check-in was missed, or something seems wrong.</td><td>Trusted contacts see your live location. You are asked to confirm you’re safe.</td></tr>
+        <tr><th scope="row">Alert</th><td>You need help.</td><td>Nearby volunteers are notified.</td></tr>
+        <tr><th scope="row">SOS</th><td>You are in serious danger.</td><td>Emergency services are notified too, and evidence is preserved.</td></tr>
+      </tbody>
+    </table>
+    <p>If nobody responds, the level goes up. Silence never counts as “safe”.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Made for hard moments</h2>
+  <div>
+    <p>These are goals of the draft. None of them has been built or independently reviewed yet.</p>
+    <dl>
+      <div><dt>Forced to cancel</dt><dd>A second PIN shows the same “cancelled” screen, but tells responders you were forced.</dd></div>
+      <div><dt>No internet</dt><dd>An alert is designed to fit in a single SMS.</dd></div>
+      <div><dt>No GPS</dt><dd>A fixed relay’s known position can stand in for yours.</dd></div>
+      <div><dt>Untrusted relays</dt><dd>A relay should be able to carry your alert, but not change it or pretend to be you.</dd></div>
+      <div><dt>Curious apps</dt><dd>The app that sends an alert gets basic status updates. It is never told who the volunteers are.</dd></div>
+      <div><dt>Evidence</dt><dd>Records are linked together, so later changes can be detected.</dd></div>
+    </dl>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>How it compares</h2>
+  <div>
+    <ul>
+      <li><strong>Public warning standards</strong> such as CAP carry official warnings to many people. OSP starts with one person who needs help.</li>
+      <li><strong>GoodSAM and PulsePoint</strong> alert nearby volunteers, mainly for cardiac arrest, and each is its own platform. OSP is meant to be shared by many apps.</li>
+      <li><strong>Phone SOS features</strong> reach emergency services and your contacts, not nearby volunteers.</li>
+    </ul>
+    <p>In our 2026 review we found no open protocol that brings all of this together. OSP is meant to work alongside these services, not replace them.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Where it stands</h2>
+  <div>
+    <p><strong>Drafted:</strong> the core protocol, the SMS, relay and satellite transports, and the message schema.</p>
+    <p><strong>Who will run it:</strong> one operator for the first pilot. After that, the goal is a network of independent servers. Each active alert would be copied to two or three nearby servers, so help can continue if one fails.</p>
+    <p><strong>Still open:</strong></p>
+    <ul>
+      <li>How independent servers will work together, and who decides which ones to trust</li>
+      <li>How volunteers are verified, set their availability and build trust</li>
+      <li>How alerts are signed</li>
+      <li>An independent security review</li>
+      <li>A first working implementation and test suite</li>
+    </ul>
+  </div>
+</div></section>
+<section class="band sec more"><div>
+  <h2>Read the details</h2>
+  <div>
+    <dl>
+      <div><dt><a href="architecture.html">Architecture</a></dt><dd>The system design behind OSP: what each part does, what it is allowed to see, and how one record ties everything together.</dd></div>
+      <div><dt><a href="alerts.html">Raising an alert</a></dt><dd>How an alert starts, how it grows, and how it ends, including when someone is forcing you to end it.</dd></div>
+      <div><dt><a href="transports.html">Ways out</a></dt><dd>Existing safety apps often fail because they need a good internet connection. OSP is designed to use whatever route is left.</dd></div>
+      <div><dt><a href="volunteers.html">Volunteers</a></dt><dd>How the network finds help, what volunteers can see at each step, and how they work together once they arrive.</dd></div>
+      <div><dt><a href="safety.html">Safety and privacy</a></dt><dd>A system that sends strangers to people in danger can be misused. This page covers how the design limits that, and what it can’t do yet.</dd></div>
+      <div><dt><a href="comparison.html">Comparison</a></dt><dd>Good work exists in this area. Before writing a new protocol, we checked whether an existing one could do the job.</dd></div>
+      <div><dt><a href="status.html">Status and plans</a></dt><dd>OSP is a draft on paper. This page covers how it started, what is written, what comes next and what could stop it.</dd></div>
+    </dl>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Questions</h2>
+  <div>
+    <details><summary>Is there an app I can install?</summary><p>Not yet. OSP is only a specification for now.</p></details>
+    <details><summary>Does it replace the police or emergency services?</summary><p>No. It is meant to work alongside them, and the highest level includes notifying them.</p></details>
+    <details><summary>Could someone misuse it to find a person?</summary><p>Volunteers must be verified and nearby, see only an area at first, and every release of an exact location is recorded. No system removes this risk completely, so we want security researchers to test the design.</p></details>
+    <details><summary>Will it work with no signal at all?</summary><p>Only if a satellite connection or a relay device is within reach. With no route out, an alert can’t leave the phone, but a loud siren can still sound.</p></details>
+    <details><summary>Can I build it into my own app?</summary><p>That is the goal. Apps would need to pass tests before joining a live network.</p></details>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Get involved</h2>
+  <div>
+    <p>We’re looking for protocol engineers, security and privacy researchers, emergency responders, and community and women’s safety groups. Write to <a href="mailto:contact@one9x.org">contact@one9x.org</a>.</p>
+    <p>The draft specification is not published yet. When it is, the text will be licensed under CC BY 4.0 and the message schema under Apache-2.0.</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div>
+  <div>
+    <h2>Say hello</h2>
+    <p>Questions, ideas or a bug to report: write to <a href="mailto:contact@one9x.org">contact@one9x.org</a>, or find us on <a href="https://x.com/one9x_offical">X</a>.</p>
+  </div>
+  <ul>
+    <li><a href="https://vartalap.one9x.org/">Vartalap</a></li>
+    <li><a href="/open-safety-protocol/">Open Safety Protocol</a></li>
+    <li><a href="/information-sharing/">Information sharing</a></li>
+  </ul>
+  <ul>
+    <li><a href="/security-disclosure-policy.html">Security disclosure policy</a></li>
+    <li><a href="/data-deletion.html">Data deletion</a></li>
+    <li><a href="/pgp.txt">PGP key</a></li>
+  </ul>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety and privacy | OSP | One9x Org</title>
+<meta name="description" content="How OSP limits stalkers, false alerts, dishonest relays and careless apps, how evidence is protected, and which problems are not solved yet.">
+<link rel="canonical" href="https://one9x.org/open-safety-protocol/safety.html">
+<meta property="og:title" content="Safety and privacy | OSP | One9x Org">
+<meta property="og:description" content="How OSP limits stalkers, false alerts, dishonest relays and careless apps, how evidence is protected, and which problems are not solved yet.">
+<meta property="og:url" content="https://one9x.org/open-safety-protocol/safety.html">
+<meta name="theme-color" content="#161616">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+  <a class="home" href="/"><img src="/logo.svg" width="135" height="140" alt="">One9x Org</a>
+  <nav aria-label="Main">
+    <a href="/#projects">Projects</a>
+    <a href="/#source">Source</a>
+    <a href="https://blog.one9x.org/">Blog</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="band project osp hero plain"><div>
+  <div class="copy">
+    <p class="status">Open Safety Protocol</p>
+    <h1>Built with the worst case in mind.</h1>
+    <p class="lead">A system that sends strangers to people in danger can be misused. This page covers how the design limits that, and what it can’t do yet.</p>
+  </div>
+</div></section>
+<nav class="band sub" aria-label="Open Safety Protocol"><div>
+  <a href="/open-safety-protocol/">Overview</a>
+  <a href="/open-safety-protocol/architecture.html">Architecture</a>
+  <a href="/open-safety-protocol/alerts.html">Raising an alert</a>
+  <a href="/open-safety-protocol/transports.html">Ways out</a>
+  <a href="/open-safety-protocol/volunteers.html">Volunteers</a>
+  <a href="/open-safety-protocol/safety.html" aria-current=page>Safety and privacy</a>
+  <a href="/open-safety-protocol/comparison.html">Comparison</a>
+  <a href="/open-safety-protocol/status.html">Status and plans</a>
+</div></nav>
+<section class="band notice"><div>
+  <p><strong>This is a draft design. Nothing here has been built or independently reviewed.</strong> In an emergency, contact your local emergency number. In India, call 112.</p>
+</div></section>
+<section class="band sec"><div>
+  <h2>Who might misuse it</h2>
+  <div>
+    <table>
+      <thead><tr><th scope="col">Risk</th><th scope="col">What the design does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Someone volunteers in order to find a victim</th><td>Volunteers are verified, see an area first, normally need a second person, and leave a permanent record of every alert they receive</td></tr>
+        <tr><th scope="row">A false alert to lure a volunteer</th><td>Two people normally go together, so one is not sent alone</td></tr>
+        <tr><th scope="row">False alerts as a joke or harassment</th><td>Limits on how often, a review after repeated false alarms, and permission needed to raise an alert for someone else</td></tr>
+        <tr><th scope="row">An attacker forces you to cancel</th><td>A second PIN shows “cancelled” but raises the level</td></tr>
+        <tr><th scope="row">An attacker takes the phone</th><td>Cancelling needs your PIN, and wrong PINs raise the level</td></tr>
+        <tr><th scope="row">A dishonest relay device</th><td>It should not be able to forge or change an alert. It could delay or drop one, so alerts try more than one route</td></tr>
+        <tr><th scope="row">A careless or hostile app</th><td>It gets only a rough status, must pass tests, and can be switched off</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Protecting your location</h2>
+  <div>
+    <ul>
+      <li>On Watch, nobody sees it.</li>
+      <li>At Concern, only the trusted contacts you chose can see it.</li>
+      <li>At Alert, volunteers see a cell on the map, not a point.</li>
+      <li>The exact place is released only by the rules for <a href="volunteers.html">volunteers</a>, and each release is recorded.</li>
+      <li>The network should hold your location only during an active session.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Protecting volunteers</h2>
+  <div>
+    <p>Volunteers take a risk too. The app that raised the alert never learns who they are. They are paired where possible, can withdraw at any time, and can report a concern about another volunteer privately to an operator.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Evidence</h2>
+  <div>
+    <p>The phone can keep the last minute or two of sound and location, always overwriting the oldest part. Sound recording is off unless you turn it on. When an alert starts, that part is locked and encrypted, and recording continues.</p>
+    <p>Each piece of evidence gets a digital fingerprint, and each new one includes the fingerprint of the one before. If anything is changed or removed later, the chain no longer matches.</p>
+    <ul>
+      <li><strong>It is encrypted</strong> when stored.</li>
+      <li><strong>Opening it is recorded</strong> in the same incident record.</li>
+      <li><strong>It should not be kept forever.</strong> One suggestion is to delete it 90 days after the incident closes, unless the law requires it.</li>
+    </ul>
+    <p>There is a trade-off here. If only you could unlock the evidence, it could not help when you are hurt or missing. So the design lets the incident process unlock it too, with every use recorded.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>What we have not solved</h2>
+  <div>
+    <p>We would rather say this openly than have someone find it later.</p>
+    <dl>
+      <div><dt>Location on the way</dt><dd>An SMS shows your location to the phone company. The draft does not yet hide it from relay devices either.</dd></div>
+      <div><dt>Trust in the operator</dt><dd>In the pilot, one operator can see the full record. That needs strict rules, and outside checks on them.</dd></div>
+      <div><dt>Signing</dt><dd>Alerts sent by SMS carry a check code. How every other message is signed is not decided.</dd></div>
+      <div><dt>The PIN check</dt><dd>It has been redesigned once and needs an independent review.</dd></div>
+      <div><dt>Two people working together</dt><dd>Requiring two volunteers makes misuse harder, not impossible.</dd></div>
+      <div><dt>Volunteer checks</dt><dd>The rules for who can volunteer are not written yet.</dd></div>
+    </dl>
+    <p>No design removes these risks completely. We want security and privacy researchers to test this one before anyone depends on it. Write to <a href="mailto:contact@one9x.org">contact@one9x.org</a>.</p>
+  </div>
+</div></section>
+<p class="band next"><a href="comparison.html">Next: Comparison</a></p>
+</main>
+
+<footer class="band"><div>
+  <div>
+    <h2>Say hello</h2>
+    <p>Questions, ideas or a bug to report: write to <a href="mailto:contact@one9x.org">contact@one9x.org</a>, or find us on <a href="https://x.com/one9x_offical">X</a>.</p>
+  </div>
+  <ul>
+    <li><a href="https://vartalap.one9x.org/">Vartalap</a></li>
+    <li><a href="/open-safety-protocol/">Open Safety Protocol</a></li>
+    <li><a href="/information-sharing/">Information sharing</a></li>
+  </ul>
+  <ul>
+    <li><a href="/security-disclosure-policy.html">Security disclosure policy</a></li>
+    <li><a href="/data-deletion.html">Data deletion</a></li>
+    <li><a href="/pgp.txt">PGP key</a></li>
+  </ul>
+</div></footer>
+</body>
+</html>

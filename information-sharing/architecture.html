@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture | Information sharing | One9x Org</title>
+<meta name="description" content="How the information sharing proposal is built: owners that publish changes, a central switch that directs requests, and institutions that keep their own systems.">
+<link rel="canonical" href="https://one9x.org/information-sharing/architecture.html">
+<meta property="og:title" content="Architecture | Information sharing | One9x Org">
+<meta property="og:description" content="How the information sharing proposal is built: owners that publish changes, a central switch that directs requests, and institutions that keep their own systems.">
+<meta property="og:url" content="https://one9x.org/information-sharing/architecture.html">
+<meta name="theme-color" content="#161616">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+  <a class="home" href="/"><img src="/logo.svg" width="135" height="140" alt="">One9x Org</a>
+  <nav aria-label="Main">
+    <a href="/#projects">Projects</a>
+    <a href="/#source">Source</a>
+    <a href="https://blog.one9x.org/">Blog</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="band project sharing hero plain"><div>
+  <div class="copy">
+    <p class="status">Cross-Institution Information Sharing</p>
+    <h1>Share the change, not the database.</h1>
+    <p class="lead">The system design behind the proposal: who publishes a change, how it travels, and what the part in the middle does and does not do.</p>
+  </div>
+</div></section>
+<nav class="band sub" aria-label="Cross-Institution Information Sharing"><div>
+  <a href="/information-sharing/">Overview</a>
+  <a href="/information-sharing/architecture.html" aria-current=page>Architecture</a>
+  <a href="/information-sharing/identity.html">Separate IDs</a>
+  <a href="/information-sharing/access.html">Access and permission</a>
+  <a href="/information-sharing/life-events.html">Life events</a>
+  <a href="/information-sharing/existing-records.html">Existing records</a>
+  <a href="/information-sharing/status.html">Status and plans</a>
+</div></nav>
+<section class="band notice"><div>
+  <p><strong>This is a proposal, not a working system.</strong> It is not affiliated with any government. India is the working example.</p>
+</div></section>
+<section class="band sec wide"><div>
+  <h2>The parts</h2>
+  <div>
+    <div class="flow">
+      <div><h3>Owners</h3><ul><li>Identity authority: name</li><li>Civil registrars: birth, marriage, death</li><li>Domicile authority: permanent address</li><li>Courts: orders</li></ul></div>
+      <div class="core"><h3>Central switch</h3><ul><li>Checks who may ask for what</li><li>Translates IDs between institutions</li><li>Directs each request</li></ul></div>
+      <div><h3>Institutions</h3><ul><li>Banks</li><li>Insurers</li><li>Universities</li><li>Tax, transport, pensions</li></ul></div>
+      <div><h3>You</h3><ul><li>Approve or refuse</li><li>Choose what to share</li><li>See who accessed what</li></ul></div>
+    </div>
+    <p>It works a little like UPI, the Indian payment system. One switch connects many banks, while the money stays in the banks. Here, one switch connects many institutions, while the records stay where they are.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>What each part does</h2>
+  <div>
+    <dl>
+      <div><dt>Owners</dt><dd>Each fact has exactly one owner. A birth registrar owns birth details, and the identity authority owns your name. Only the owner can publish a change, and it checks the change first, as it does today.</dd></div>
+      <div><dt>The switch</dt><dd>Knows which institutions take part and what each type may request. It translates IDs and directs requests. It has no central store of everyone’s records.</dd></div>
+      <div><dt>Institutions</dt><dd>Receive changes to records they are allowed to have, and follow their own process. A bank decides what to do about a new name. The system does not decide for it.</dd></div>
+      <div><dt>You</dt><dd>Have one place to approve requests, choose what to share and see who accessed your records.</dd></div>
+      <div><dt>Adapters</dt><dd>A small piece of software beside each existing system that speaks the shared language. Departments don’t have to replace what they use.</dd></div>
+    </dl>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>How a change travels</h2>
+  <div>
+    <ol>
+      <li>The owner checks the change and adds it to its own log, with a digital signature.</li>
+      <li>Each institution with access reads that log from the point where it last stopped.</li>
+      <li>It updates its own records or starts its own process.</li>
+      <li>The access is logged for you to see.</li>
+    </ol>
+    <p>Nothing is broadcast to everyone, and there is no central list of all events. Institutions collect what they are allowed to have, when they are ready.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Logs that only grow</h2>
+  <div>
+    <p>Each owner’s log is the source of truth. Entries are never edited or deleted, and each one includes a fingerprint of the one before, so a change to the past can be detected.</p>
+    <p>A mistake is fixed the way accountants do it: with a new entry that corrects the old one. Reading the log from the start always gives the current state, and shows how it got there.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Design principles</h2>
+  <div>
+    <dl>
+      <div><dt>It shares, it does not decide</dt><dd>The system publishes facts. What happens next is up to each institution, and to people where judgement is needed.</dd></div>
+      <div><dt>No super-institution</dt><dd>Each authority stays responsible for what it owns.</dd></div>
+      <div><dt>One owner per fact</dt><dd>Two institutions can’t publish different versions of the same thing.</dd></div>
+      <div><dt>Documents prove what they record</dt><dd>A degree proves your results, not your name. It points to you, so it always shows your current name.</dd></div>
+      <div><dt>The institution does the work</dt><dd>If records don’t match, the institution fetches what it needs from the owners. Today, that job falls on you.</dd></div>
+      <div><dt>People stay in charge</dt><dd>Machines move the data. You approve what matters.</dd></div>
+    </dl>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Technical problems and answers</h2>
+  <div>
+    <table>
+      <thead><tr><th scope="col">Problem</th><th scope="col">Answer in the design</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Millions of updates</th><td>Institutions collect changes themselves. If one arrives twice, its ID shows that it is a repeat</td></tr>
+        <tr><th scope="row">Things arriving out of order</th><td>Each event names the one it acts on. A reversal waits until the original has arrived</td></tr>
+        <tr><th scope="row">An institution goes offline</th><td>It reads what it missed when it comes back</td></tr>
+        <tr><th scope="row">The switch could see too much</th><td>Record contents are encrypted between the owner and the institution, so the switch can’t read them</td></tr>
+        <tr><th scope="row">The switch goes down</th><td>It runs in several places at once</td></tr>
+        <tr><th scope="row">Older systems</th><td>An adapter sits beside each one</td></tr>
+        <tr><th scope="row">Future quantum computers</th><td>Every key and format has a version, so it can be replaced with a stronger one</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>Not settled yet</h2>
+  <div>
+    <p>Two parts of the design still need a decision:</p>
+    <ul>
+      <li><strong>The path of the data.</strong> Records could move directly between institutions, with the switch only giving permission. Or they could pass through the switch in encrypted form.</li>
+      <li><strong>What the switch keeps.</strong> It needs a list of members, permissions and some logs. Even without any records, those could show which institutions you deal with. What it keeps, for how long, and who can see it must be decided carefully.</li>
+    </ul>
+  </div>
+</div></section>
+<p class="band next"><a href="identity.html">Next: Separate IDs</a></p>
+</main>
+
+<footer class="band"><div>
+  <div>
+    <h2>Say hello</h2>
+    <p>Questions, ideas or a bug to report: write to <a href="mailto:contact@one9x.org">contact@one9x.org</a>, or find us on <a href="https://x.com/one9x_offical">X</a>.</p>
+  </div>
+  <ul>
+    <li><a href="https://vartalap.one9x.org/">Vartalap</a></li>
+    <li><a href="/open-safety-protocol/">Open Safety Protocol</a></li>
+    <li><a href="/information-sharing/">Information sharing</a></li>
+  </ul>
+  <ul>
+    <li><a href="/security-disclosure-policy.html">Security disclosure policy</a></li>
+    <li><a href="/data-deletion.html">Data deletion</a></li>
+    <li><a href="/pgp.txt">PGP key</a></li>
+  </ul>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparison | OSP | One9x Org</title>
+<meta name="description" content="How OSP compares with CAP, EDXL, GoodSAM, PulsePoint, Beckn, Resgrid and the SOS features in phones.">
+<link rel="canonical" href="https://one9x.org/open-safety-protocol/comparison.html">
+<meta property="og:title" content="Comparison | OSP | One9x Org">
+<meta property="og:description" content="How OSP compares with CAP, EDXL, GoodSAM, PulsePoint, Beckn, Resgrid and the SOS features in phones.">
+<meta property="og:url" content="https://one9x.org/open-safety-protocol/comparison.html">
+<meta name="theme-color" content="#161616">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+  <a class="home" href="/"><img src="/logo.svg" width="135" height="140" alt="">One9x Org</a>
+  <nav aria-label="Main">
+    <a href="/#projects">Projects</a>
+    <a href="/#source">Source</a>
+    <a href="https://blog.one9x.org/">Blog</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="band project osp hero plain"><div>
+  <div class="copy">
+    <p class="status">Open Safety Protocol</p>
+    <h1>What exists already, and what is missing.</h1>
+    <p class="lead">Good work exists in this area. Before writing a new protocol, we checked whether an existing one could do the job.</p>
+  </div>
+</div></section>
+<nav class="band sub" aria-label="Open Safety Protocol"><div>
+  <a href="/open-safety-protocol/">Overview</a>
+  <a href="/open-safety-protocol/architecture.html">Architecture</a>
+  <a href="/open-safety-protocol/alerts.html">Raising an alert</a>
+  <a href="/open-safety-protocol/transports.html">Ways out</a>
+  <a href="/open-safety-protocol/volunteers.html">Volunteers</a>
+  <a href="/open-safety-protocol/safety.html">Safety and privacy</a>
+  <a href="/open-safety-protocol/comparison.html" aria-current=page>Comparison</a>
+  <a href="/open-safety-protocol/status.html">Status and plans</a>
+</div></nav>
+<section class="band notice"><div>
+  <p><strong>This is a draft design. Nothing here has been built or independently reviewed.</strong> In an emergency, contact your local emergency number. In India, call 112.</p>
+</div></section>
+<section class="band sec"><div>
+  <h2>Side by side</h2>
+  <div>
+    <p>This is our own review from July 2026. If something is wrong or out of date, <a href="mailto:contact@one9x.org">please tell us</a>.</p>
+    <table>
+      <thead><tr><th scope="col">System</th><th scope="col">What it is for</th><th scope="col">What OSP needs that it does not cover</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">CAP</th><td>Official warnings from one authority to many people</td><td>Someone asking for help, and people answering</td></tr>
+        <tr><th scope="row">EDXL</th><td>Emergency agencies requesting teams and equipment from each other</td><td>Finding individuals nearby, protecting location, short messages</td></tr>
+        <tr><th scope="row">GoodSAM, PulsePoint</th><td>Alerting nearby volunteers, mainly for cardiac arrest</td><td>An open protocol other apps can use, work without internet, forced cancel</td></tr>
+        <tr><th scope="row">Beckn</th><td>Open networks for buying and selling</td><td>Emergencies, urgency, work without internet</td></tr>
+        <tr><th scope="row">Resgrid</th><td>Open source dispatch software for fire, medical and rescue teams</td><td>Members of the public, protected location</td></tr>
+        <tr><th scope="row">Phone SOS features</th><td>Reaching emergency services and your contacts</td><td>Nearby volunteers, and use by other apps</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>What nearby volunteers can do</h2>
+  <div>
+    <p>Services like GoodSAM and PulsePoint are the best evidence for OSP’s main idea. A <a href="https://evidence.nihr.ac.uk/alert/more-people-survived-cardiac-arrest-first-aiders-goodsam-alert/">study of GoodSAM</a> in London and the East Midlands found that more people survived a cardiac arrest when a volunteer accepted an alert.</p>
+    <p>It is not proof for every situation. That study could not show that the app was the cause, and <a href="https://newsroom.heart.org/news/phone-app-alerts-did-not-increase-bystander-cpr-rates-in-study-of-2-major-population-areas">another study</a> of PulsePoint did not find more people receiving CPR. Personal safety is also different from a medical emergency, because another person may be the danger.</p>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>What we borrow</h2>
+  <div>
+    <ul>
+      <li><strong>From CAP:</strong> a way to pass serious incidents on to official warning systems, planned for later.</li>
+      <li><strong>From EDXL:</strong> clear words for offering, accepting, declining and withdrawing.</li>
+      <li><strong>From Beckn:</strong> how an open network can register its members and check them.</li>
+      <li><strong>From volunteer services:</strong> the range of ways to verify volunteers.</li>
+      <li><strong>From phones:</strong> familiar ways to raise an alert, such as pressing the power button several times.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="band sec"><div>
+  <h2>What seems to be new</h2>
+  <div>
+    <p>We did not find a system that does these things, or an open protocol that brings them together:</p>
+    <ul>
+      <li>A forced cancel that looks the same as a real one</li>
+      <li>An area that becomes an exact place only when enough volunteers accept</li>
+      <li>A full alert in one SMS that matches its copies sent by other routes</li>
+      <li>One record that is both the live state and the history</li>
+      <li>Many apps on one network, without showing them volunteers’ details</li>
+    </ul>
+  </div>
+</div></section>
+<p class="band next"><a href="status.html">Next: Status and plans</a></p>
+</main>
+
+<footer class="band"><div>
+  <div>
+    <h2>Say hello</h2>
+    <p>Questions, ideas or a bug to report: write to <a href="mailto:contact@one9x.org">contact@one9x.org</a>, or find us on <a href="https://x.com/one9x_offical">X</a>.</p>
+  </div>
+  <ul>
+    <li><a href="https://vartalap.one9x.org/">Vartalap</a></li>
+    <li><a href="/open-safety-protocol/">Open Safety Protocol</a></li>
+    <li><a href="/information-sharing/">Information sharing</a></li>
+  </ul>
+  <ul>
+    <li><a href="/security-disclosure-policy.html">Security disclosure policy</a></li>
+    <li><a href="/data-deletion.html">Data deletion</a></li>
+    <li><a href="/pgp.txt">PGP key</a></li>
+  </ul>
+</div></footer>
+</body>
+</html>
